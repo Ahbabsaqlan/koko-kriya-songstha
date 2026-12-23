@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: var(--font-english), var(--font-bangla), sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* === Bangladesh National Cricket Team ("Tigers") Theme === */
+.bd-bg-green {
+  background-color: #006a4e;
+}
+.bd-bg-green-dark {
+  background-color: #02241b;
+}
+.bd-bg-green-soft {
+  background-color: #ecfdf5;
+}
+.bd-text-green {
+  color: #006a4e;
+}
+.bd-border-green {
+  border-color: #006a4e;
+}
+.bd-hover-bg-green:hover {
+  background-color: #006a4e;
+  color: #ffffff;
+}
+
+.bd-bg-red {
+  background-color: #dc2626;
+}
+.bd-bg-red:hover {
+  background-color: #b91c1c;
+}
+.bd-bg-red-soft {
+  background-color: #fef2f2;
+}
+.bd-text-red {
+  color: #dc2626;
+}
+.bd-border-red {
+  border-color: #dc2626;
+}
+.bd-hover-text-red:hover {
+  color: #dc2626;
+}
+
+.bd-text-gold {
+  color: #fbbf24;
+}
+.bd-hover-text-gold:hover {
+  color: #fbbf24;
+}
+
+.bd-hero-gradient {
+  background: linear-gradient(135deg, #006a4e 0%, #033a2b 55%, #021b14 100%);
+}
+.bd-cta-gradient {
+  background: linear-gradient(90deg, #006a4e 0%, #044d39 55%, #dc2626 100%);
+}
+.bd-card-gradient {
+  background: linear-gradient(135deg, #006a4e 0%, #021b14 100%);
 }
