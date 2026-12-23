@@ -44,6 +44,40 @@ export const translations = {
           "আন্তর্জাতিক মানের স্টেডিয়াম ও ক্রীড়া অবকাঠামো উন্নয়নে অবদান",
           "ক্রীড়ার মাধ্যমে তারুণ্যের ইতিবাচক বিকাশের প্রবক্তা",
         ],
+        chapters: [
+          {
+            year: "১৯৬৯ – প্রারম্ভিক জীবন",
+            title: "শৈশব ও ক্রীড়ার প্রতি গভীর অনুরাগ",
+            text: "১৯৬৯ সালের ১২ আগস্ট জন্ম নেওয়া আরাফাত রহমান কোকো শৈশব থেকেই খেলাধুলার প্রতি গভীরভাবে অনুরক্ত ছিলেন। তরুণ প্রজন্মকে মাঠে ফেরানো এবং ওল্ড ডিওএইচএস স্পোর্টস ক্লাবসহ ঘরোয়া ক্রিকেটের সংগঠনে তিনি নিজেকে নিবেদিত করেছিলেন।",
+            photoCaption: "তরুণ ক্রীড়া সংগঠক আরাফাত রহমান কোকো",
+            image: "/images/koko.webp", // যেমন: "/images/koko-1.jpg"
+            gradient: "linear-gradient(135deg, #006A4E 0%, #022C22 100%)",
+          },
+          {
+            year: "২০০২ – ২০০৫ • বিসিবি",
+            title: "বয়স-ভিত্তিক ও তৃণমূল ক্রিকেটের রূপকার",
+            text: "বাংলাদেশ ক্রিকেট বোর্ডের (বিসিবি) গেমস ডেভেলপমেন্ট কমিটির চেয়ারম্যান হিসেবে দায়িত্ব পালনকালে তিনি অনূর্ধ্ব-১৫, ১৭ ও ১৯ পর্যায়ের নিয়মিত প্রতিযোগিতা ও কোচিং কাঠামো গড়ে তোলেন, যা পরবর্তীতে বাংলাদেশের জাতীয় ক্রিকেট দলের মূল শক্তিতে পরিণত হয়।",
+            photoCaption: "বিসিবি গেমস ডেভেলপমেন্ট ও তৃণমূল ক্রিকেট উদ্যোগ",
+            image: "/images/koko1.webp", // যেমন: "/images/koko-2.jpg"
+            gradient: "linear-gradient(135deg, #044D39 0%, #0F172A 100%)",
+          },
+          {
+            year: "অবকাঠামো উন্নয়ন",
+            title: "আন্তর্জাতিক মানের স্টেডিয়াম আধুনিকায়ন",
+            text: "মিরপুর শের-ই-বাংলা জাতীয় ক্রিকেট স্টেডিয়ামকে বাংলাদেশের ক্রিকেটের প্রাণকেন্দ্রে রূপান্তর এবং বগুড়ার শহীদ চান্দু স্টেডিয়ামসহ দেশের ক্রীড়া অবকাঠামোর আধুনিকায়নে তাঁর দূরদর্শী নেতৃত্ব ও কর্মতৎপরতা আজও ক্রীড়ামোদীদের কাছে স্মরণীয়।",
+            photoCaption: "বাংলাদেশের আধুনিক ক্রিকেট স্টেডিয়াম ও অবকাঠামো স্বপ্ন",
+            image: "/images/koko2.jpeg", // যেমন: "/images/koko-3.jpg"
+            gradient: "linear-gradient(135deg, #991B1B 0%, #022C22 100%)",
+          },
+          {
+            year: "২০১৫ – অম্লান আদর্শ",
+            title: "আর্কস ও আগামী প্রজন্মের অনুপ্রেরণা",
+            text: "২০১৫ সালের ২৪ জানুয়ারি তিনি ইন্তেকাল করলেও তাঁর ক্রীড়াদর্শন বেঁচে আছে 'আরাফাত রহমান কোকো ক্রীড়া সংসদ (আর্কস)' ও 'আর্কস ক্রীড়া একাডেমি'র মাধ্যমে—যেখানে 'ক্রীড়া, শিক্ষা ও তারুণ্য' মন্ত্রে নতুন প্রজন্ম গড়ে উঠছে।",
+            photoCaption: "তাঁর আদর্শে এগিয়ে চলা আর্কস ক্রীড়া সংসদ",
+            image: "/images/koko3.jpeg", // যেমন: "/images/koko-4.jpg"
+            gradient: "linear-gradient(135deg, #006A4E 0%, #B45309 100%)",
+          },
+        ],
         readMore: "সম্পূর্ণ জীবনী পড়ুন",
       },
       executive: {
@@ -51,11 +85,12 @@ export const translations = {
         title: "কার্যনির্বাহী কমিটির সদস্যবৃন্দ",
         subtitle:
           "আরাফাত রহমান কোকো ক্রীড়া সংসদ ও আর্কস ক্রীড়া একাডেমির পরিচালনায় নিয়োজিত নিবেদিতপ্রাণ সংগঠকবৃন্দ।",
-        photoTip: "ছবি যুক্ত করুন",
+        photoTip: "এখানে ছবি যুক্ত করুন (public/images/)",
         members: [
           {
             id: 1,
             initials: "সভাপতি",
+            image: "/images/president.png", // যেমন: "/images/president.jpg"
             name: "[সভাপতির নাম লিখুন]",
             role: "সভাপতি",
             bio: "সংগঠনের সার্বিক নেতৃত্ব, নীতিনির্ধারণ এবং জাতীয় ও স্থানীয় ক্রীড়া কার্যক্রমের তত্ত্বাবধান।",
@@ -63,6 +98,7 @@ export const translations = {
           {
             id: 2,
             initials: "সহ-সভাপতি",
+            image: "",
             name: "[সিনিয়র সহ-সভাপতির নাম]",
             role: "সিনিয়র সহ-সভাপতি",
             bio: "টুর্নামেন্ট সমন্বয়, ক্লাব সম্পর্ক উন্নয়ন এবং যুব ক্রীড়া উদ্যোগ বাস্তবায়নে ভূমিকা।",
@@ -70,6 +106,7 @@ export const translations = {
           {
             id: 3,
             initials: "সা. সম্পাদক",
+            image: "",
             name: "[সাধারণ সম্পাদকের নাম]",
             role: "সাধারণ সম্পাদক",
             bio: "সংসদের দৈনন্দিন প্রশাসনিক কার্যক্রম, সদস্যপদ ও একাডেমি ব্যবস্থাপনার দায়িত্বে নিয়োজিত।",
@@ -77,6 +114,7 @@ export const translations = {
           {
             id: 4,
             initials: "সাংগঠনিক",
+            image: "",
             name: "[সাংগঠনিক সম্পাদকের নাম]",
             role: "সাংগঠনিক সম্পাদক",
             bio: "তৃণমূল পর্যায়ের খেলোয়াড় সংগ্রহ, আঞ্চলিক ইভেন্ট ও স্বেচ্ছাসেবক দল পরিচালনা।",
@@ -84,6 +122,7 @@ export const translations = {
           {
             id: 5,
             initials: "ক্রীড়া",
+            image: "",
             name: "[ক্রীড়া ও একাডেমি সম্পাদকের নাম]",
             role: "ক্রীড়া ও একাডেমি সম্পাদক",
             bio: "আর্কস ক্রীড়া একাডেমির কোচিং শিডিউল, প্রশিক্ষণ ক্যাম্প ও ম্যাচ পরিচালনার সমন্বয়কারী।",
@@ -91,6 +130,7 @@ export const translations = {
           {
             id: 6,
             initials: "কোষাধ্যক্ষ",
+            image: "",
             name: "[কোষাধ্যক্ষের নাম লিখুন]",
             role: "কোষাধ্যক্ষ",
             bio: "সংগঠনের আর্থিক স্বচ্ছতা, টুর্নামেন্ট বাজেট এবং ক্রীড়া ও শিক্ষা বৃত্তি তহবিল পরিচালনা।",
@@ -209,9 +249,9 @@ export const translations = {
         enrollBtn: "ভর্তির জন্য যোগাযোগ করুন",
       },
       gallery: {
-        tag: "স্মৃতির ফ্রেম",
-        title: "ফটো গ্যালারি",
-        subtitle: "টুর্নামেন্ট, প্রশিক্ষণ ক্যাম্প এবং একাডেমির বিশেষ মুহূর্তগুলো।",
+        tag: "ফটো শোকেস",
+        title: "মাঠ ও একাডেমির বিশেষ মুহূর্ত",
+        subtitle: "টুর্নামেন্ট, অনুশীলন এবং তারুণ্যের উৎসবের নির্বাচিত আলোকচিত্র।",
         viewAll: "সম্পূর্ণ গ্যালারি দেখুন",
         categories: {
           all: "সব ছবি",
@@ -220,12 +260,54 @@ export const translations = {
           events: "পুরস্কার ও অনুষ্ঠান",
         },
         items: [
-          { id: 1, title: "স্মৃতি ক্রিকেট টুর্নামেন্ট উদ্বোধন", cat: "tournaments", gradient: "linear-gradient(135deg, #006A4E, #022C22)" },
-          { id: 2, title: "আর্কস একাডেমি সকালের ফিটনেস সেশন", cat: "training", gradient: "linear-gradient(135deg, #DC2626, #7F1D1D)" },
-          { id: 3, title: "চ্যাম্পিয়ন দলের হাতে ট্রফি হস্তান্তর", cat: "events", gradient: "linear-gradient(135deg, #006A4E, #B45309)" },
-          { id: 4, title: "অনূর্ধ্ব-১৮ ফুটবল ফাইনাল ম্যাচ", cat: "tournaments", gradient: "linear-gradient(135deg, #065F46, #0F172A)" },
-          { id: 5, title: "জুনিয়র ক্রিকেটারদের নেট প্র্যাকটিস", cat: "training", gradient: "linear-gradient(135deg, #006A4E, #DC2626)" },
-          { id: 6, title: "তরুণ খেলোয়াড়দের মাঝে জার্সি বিতরণ", cat: "events", gradient: "linear-gradient(135deg, #991B1B, #022C22)" },
+          {
+            id: 1,
+            image: "/images/photo4.jpeg", // যেমন: "/images/gallery-1.jpg"
+            title: "স্মৃতি ক্রিকেট টুর্নামেন্ট উদ্বোধন",
+            caption: "১৬টি দলের অংশগ্রহণে বর্ণাঢ্য উদ্বোধনী অনুষ্ঠান",
+            cat: "tournaments",
+            gradient: "linear-gradient(145deg, #006A4E 0%, #022C22 100%)",
+          },
+          {
+            id: 2,
+            image: "/images/photo2.jpeg",
+            title: "আর্কস একাডেমি সকালের ফিটনেস সেশন",
+            caption: "অভিজ্ঞ কোচদের তত্ত্বাবধানে অনূর্ধ্ব-১৬ দলের অনুশীলন",
+            cat: "training",
+            gradient: "linear-gradient(145deg, #DC2626 0%, #7F1D1D 100%)",
+          },
+          {
+            id: 3,
+            image: "/images/photo5.jpeg",
+            title: "চ্যাম্পিয়ন দলের হাতে ট্রফি হস্তান্তর",
+            caption: "বিজয়ী দলের উল্লাস ও পুরস্কার বিতরণী মঞ্চ",
+            cat: "events",
+            gradient: "linear-gradient(145deg, #044D39 0%, #B45309 100%)",
+          },
+          {
+            id: 4,
+            image: "/images/bff.jpeg",
+            title: "অনূর্ধ্ব-১৮ ফুটবল ফাইনাল ম্যাচ",
+            caption: "টানটান উত্তেজনার ফাইনাল ও দর্শকদের উচ্ছ্বাস",
+            cat: "tournaments",
+            gradient: "linear-gradient(145deg, #065F46 0%, #0F172A 100%)",
+          },
+          {
+            id: 5,
+            image: "/images/bff-notice.jpeg",
+            title: "জুনিয়র ক্রিকেটারদের নেট প্র্যাকটিস",
+            caption: "ব্যাটিং ও বোলিং টেকনিক উন্নয়নে বিশেষ ক্যাম্প",
+            cat: "training",
+            gradient: "linear-gradient(145deg, #006A4E 0%, #991B1B 100%)",
+          },
+          {
+            id: 6,
+            image: "/images/photo6.jpeg",
+            title: "তরুণ খেলোয়াড়দের মাঝে জার্সি বিতরণ",
+            caption: "তৃণমূল প্রতিভা অন্বেষণ কর্মসূচির বিশেষ মুহূর্ত",
+            cat: "events",
+            gradient: "linear-gradient(145deg, #991B1B 0%, #022C22 100%)",
+          },
         ],
         photoNote: "নোট: এখানে আপনাদের আসল ছবি (public/images/ ফোল্ডারে রেখে) যুক্ত করা যাবে।",
       },
@@ -340,6 +422,40 @@ export const translations = {
           "Key contributor to international-standard stadium development",
           "Believed in sports as a force for positive youth transformation",
         ],
+        chapters: [
+          {
+            year: "1969 • Early Life",
+            title: "Lifelong Passion for Cricket & Youth Sports",
+            text: "Born on 12 August 1969, Arafat Rahman Koko carried an enduring love for athletics and cricket. Through his involvement with domestic clubs like Old DOHS Sports Club, he worked tirelessly to create opportunities for young players.",
+            photoCaption: "Arafat Rahman Koko — Dedicated Sports Organizer",
+            image: "/images/koko.webp", // e.g. "/images/koko-1.jpg"
+            gradient: "linear-gradient(135deg, #006A4E 0%, #022C22 100%)",
+          },
+          {
+            year: "2002–2005 • BCB",
+            title: "Architect of Age-Group & Grassroots Cricket",
+            text: "As Chairman of the Bangladesh Cricket Board (BCB) Games Development Committee, he built structured U-15, U-17, and U-19 talent pathways—laying the foundation for Bangladesh's future international cricket stars.",
+            photoCaption: "Transforming Grassroots & Age-Level Cricket",
+            image: "/images/koko1.webp", // e.g. "/images/koko-2.jpg"
+            gradient: "linear-gradient(135deg, #044D39 0%, #0F172A 100%)",
+          },
+          {
+            year: "Infrastructure",
+            title: "Modernizing Iconic Cricket Venues",
+            text: "He played an instrumental role in developing modern cricket infrastructure, including transforming Mirpur's Sher-e-Bangla National Cricket Stadium and upgrading Bogura's Shaheed Chandu Stadium to international standards.",
+            photoCaption: "Vision for World-Class Sporting Venues",
+            image: "/images/koko2.jpeg", // e.g. "/images/koko-3.jpg"
+            gradient: "linear-gradient(135deg, #991B1B 0%, #022C22 100%)",
+          },
+          {
+            year: "2015 – Legacy",
+            title: "Living Vision Through ARKS",
+            text: "Though he passed away on 24 January 2015, his sporting vision thrives through Arafat Rahman Koko Krira Songshad (ARKS) and ARKS Krira Academy—nurturing disciplined youth under Sports, Education & Youth.",
+            photoCaption: "Inspiring Tomorrow's Champions at ARKS",
+            image: "/images/koko3.jpeg", // e.g. "/images/koko-4.jpg"
+            gradient: "linear-gradient(135deg, #006A4E 0%, #B45309 100%)",
+          },
+        ],
         readMore: "Read Full Biography",
       },
       executive: {
@@ -347,18 +463,20 @@ export const translations = {
         title: "Executive Committee Members",
         subtitle:
           "Meet the dedicated sports organizers guiding Arafat Rahman Koko Krira Songshad and ARKS Krira Academy.",
-        photoTip: "Add Member Photo",
+        photoTip: "Add Photo in public/images/",
         members: [
           {
             id: 1,
             initials: "PRES",
-            name: "[President's Full Name]",
+            image: "/images/president.png", // e.g. "/images/president.jpg"
+            name: "Nazim Uddin Alam",
             role: "President",
             bio: "Provides overall leadership, strategic direction, and oversight of national and local sports initiatives.",
           },
           {
             id: 2,
             initials: "SVP",
+            image: "",
             name: "[Senior Vice President Name]",
             role: "Senior Vice President",
             bio: "Leads tournament coordination, inter-club partnerships, and youth sports outreach programs.",
@@ -366,6 +484,7 @@ export const translations = {
           {
             id: 3,
             initials: "GS",
+            image: "",
             name: "[General Secretary Name]",
             role: "General Secretary",
             bio: "Oversees day-to-day organization operations, membership administration, and academy governance.",
@@ -373,6 +492,7 @@ export const translations = {
           {
             id: 4,
             initials: "ORG",
+            image: "",
             name: "[Organizing Secretary Name]",
             role: "Organizing Secretary",
             bio: "Coordinates grassroots talent scouting, regional events, and volunteer operations.",
@@ -380,6 +500,7 @@ export const translations = {
           {
             id: 5,
             initials: "SPRT",
+            image: "",
             name: "[Sports & Academy Secretary]",
             role: "Sports & Academy Secretary",
             bio: "Manages ARKS Krira Academy coaching schedules, training camps, and tournament fixtures.",
@@ -387,6 +508,7 @@ export const translations = {
           {
             id: 6,
             initials: "TRES",
+            image: "",
             name: "[Treasurer's Full Name]",
             role: "Treasurer",
             bio: "Manages financial transparency, event budgets, and sports-education scholarship funds.",
@@ -505,9 +627,9 @@ export const translations = {
         enrollBtn: "Apply for Admission",
       },
       gallery: {
-        tag: "Captured Moments",
-        title: "Photo Gallery",
-        subtitle: "Highlights from our tournaments, academy training sessions, and award ceremonies.",
+        tag: "Photo Showcase",
+        title: "Moments on & off the Field",
+        subtitle: "Selected highlights from our memorial tournaments, academy drills, and youth ceremonies.",
         viewAll: "View Full Gallery",
         categories: {
           all: "All Photos",
@@ -516,12 +638,54 @@ export const translations = {
           events: "Awards & Events",
         },
         items: [
-          { id: 1, title: "Memorial Cricket Tournament Opening", cat: "tournaments", gradient: "linear-gradient(135deg, #006A4E, #022C22)" },
-          { id: 2, title: "ARKS Academy Morning Fitness Drill", cat: "training", gradient: "linear-gradient(135deg, #DC2626, #7F1D1D)" },
-          { id: 3, title: "Championship Trophy Presentation", cat: "events", gradient: "linear-gradient(135deg, #006A4E, #B45309)" },
-          { id: 4, title: "U-18 Football Final Match", cat: "tournaments", gradient: "linear-gradient(135deg, #065F46, #0F172A)" },
-          { id: 5, title: "Junior Cricketers Net Practice", cat: "training", gradient: "linear-gradient(135deg, #006A4E, #DC2626)" },
-          { id: 6, title: "Sports Kit Distribution to Youth", cat: "events", gradient: "linear-gradient(135deg, #991B1B, #022C22)" },
+          {
+            id: 1,
+            image: "/images/photo4.jpeg", // e.g. "/images/gallery-1.jpg"
+            title: "Memorial Cricket Tournament Opening",
+            caption: "Vibrant opening ceremony featuring 16 emerging youth clubs",
+            cat: "tournaments",
+            gradient: "linear-gradient(145deg, #006A4E 0%, #022C22 100%)",
+          },
+          {
+            id: 2,
+            image: "/images/photo2.jpeg",
+            title: "ARKS Academy Morning Fitness Drill",
+            caption: "U-16 squad conditioning under certified academy coaches",
+            cat: "training",
+            gradient: "linear-gradient(145deg, #DC2626 0%, #7F1D1D 100%)",
+          },
+          {
+            id: 3,
+            image: "/images/photo5.jpeg",
+            title: "Championship Trophy Presentation",
+            caption: "Celebrating discipline, teamwork, and victory",
+            cat: "events",
+            gradient: "linear-gradient(145deg, #044D39 0%, #B45309 100%)",
+          },
+          {
+            id: 4,
+            image: "/images/bff.jpeg",
+            title: "U-18 Football Final Showdown",
+            caption: "High-energy final match packed with local supporters",
+            cat: "tournaments",
+            gradient: "linear-gradient(145deg, #065F46 0%, #0F172A 100%)",
+          },
+          {
+            id: 5,
+            image: "/images/bff-notice.jpeg",
+            title: "Junior Cricketers Net Practice",
+            caption: "Focused batting mechanics and spin-bowling sessions",
+            cat: "training",
+            gradient: "linear-gradient(145deg, #006A4E 0%, #991B1B 100%)",
+          },
+          {
+            id: 6,
+            image: "/images/photo6.jpeg",
+            title: "Sports Kit Distribution to Youth",
+            caption: "Empowering grassroots talent with free jerseys and gear",
+            cat: "events",
+            gradient: "linear-gradient(145deg, #991B1B 0%, #022C22 100%)",
+          },
         ],
         photoNote: "Tip: Replace these cards with real photos stored in your public/images/ folder.",
       },
