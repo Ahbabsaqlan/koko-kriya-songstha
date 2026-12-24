@@ -197,3 +197,34 @@
     flex-shrink: 0;
   }
 }
+
+/* === WOW Tournaments & Training Spotlight === */
+.wow-spotlight-bg {
+  background: radial-gradient(circle at top right, rgba(220, 38, 38, 0.28), transparent 45%),
+    linear-gradient(135deg, #006a4e 0%, #033a2b 55%, #021b14 100%);
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+
+.live-pulse-dot {
+  animation: pulseRing 2s infinite;
+}
+
+.wow-letter-thumb {
+  transform: rotate(4deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.wow-letter-thumb:hover {
+  transform: rotate(0deg) scale(1.06);
+}

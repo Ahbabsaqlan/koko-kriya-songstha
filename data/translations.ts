@@ -3,7 +3,7 @@ export const translations = {
       brand: {
         songshad: "আরাফাত রহমান কোকো ক্রীড়া সংসদ",
         academy: "আর্কস ক্রীড়া একাডেমি",
-        short: "আর্কস (ARKS)",
+        short: "আর্কস (ARKKS)",
         motto: "ক্রীড়া • শিক্ষা • তারুণ্য",
         est: "প্রতিষ্ঠিত ২০১৭",
       },
@@ -11,14 +11,14 @@ export const translations = {
         home: "হোম",
         about: "আমাদের সম্পর্কে",
         events: "টুর্নামেন্ট ও ইভেন্টস",
-        training: "একাডেমি ও প্রশিক্ষণ",
+        training: "আর্কস ক্রীড়া একাডেমি",
         gallery: "গ্যালারি",
         news: "সংবাদ ও নোটিশ",
         contact: "যোগাযোগ",
         joinBtn: "সদস্য / ভর্তি",
       },
       hero: {
-        badge: "আরাফাত রহমান কোকো ক্রীড়া সংসদ • আর্কস ক্রীড়া একাডেমি",
+        badge: "আরাফাত রহমান কোকো ক্রীড়া সংসদ",
         title: "ক্রীড়া, শিক্ষা ও তারুণ্যের সমন্বয়ে সুস্থ প্রজন্ম",
         subtitle:
           "তৃণমূল পর্যায় থেকে প্রতিভাবান খেলোয়াড় অন্বেষণ, মানসম্মত ক্রীড়া প্রশিক্ষণ এবং যুব সমাজকে মাদকমুক্ত ও শৃঙ্খলাবদ্ধ হিসেবে গড়ে তুলতে আমাদের নিরন্তর প্রয়াস।",
@@ -91,7 +91,7 @@ export const translations = {
             id: 1,
             initials: "সভাপতি",
             image: "/images/president.png", // যেমন: "/images/president.jpg"
-            name: "[সভাপতির নাম লিখুন]",
+            name: "নাজিম উদ্দিন আলম ",
             role: "সভাপতি",
             bio: "সংগঠনের সার্বিক নেতৃত্ব, নীতিনির্ধারণ এবং জাতীয় ও স্থানীয় ক্রীড়া কার্যক্রমের তত্ত্বাবধান।",
           },
@@ -99,7 +99,7 @@ export const translations = {
             id: 2,
             initials: "সহ-সভাপতি",
             image: "/images/arif.png",
-            name: "[সহ-সভাপতির নাম]",
+            name: "আরিফুর হক চৌধুরী ",
             role: "সহ-সভাপতি",
             bio: "টুর্নামেন্ট সমন্বয়, ক্লাব সম্পর্ক উন্নয়ন এবং যুব ক্রীড়া উদ্যোগ বাস্তবায়নে ভূমিকা।",
           },
@@ -107,17 +107,25 @@ export const translations = {
             id: 3,
             initials: "সা. সম্পাদক",
             image: "/images/kokoaca1.png",
-            name: "[সাধারণ সম্পাদকের নাম]",
-            role: "সাধারণ সম্পাদক",
+            name: "মোঃ শামসুদ্দিন ভূঁইয়া",
+            role: "সাধারণ সম্পাদক, আর্কস একাডেম",
             bio: "সংসদের দৈনন্দিন প্রশাসনিক কার্যক্রম, সদস্যপদ ও একাডেমি ব্যবস্থাপনার দায়িত্বে নিয়োজিত।",
           },
           {
             id: 4,
             initials: "সাংগঠনিক",
             image: "/images/kokoaca2.png",
-            name: "[সাংগঠনিক সম্পাদকের নাম]",
-            role: "সাংগঠনিক সম্পাদক",
+            name: "কফিল উদ্দিন আহমেদ",
+            role: "ম্যানেজার, আর্কস মহিলা ফুটবল দল",
             bio: "তৃণমূল পর্যায়ের খেলোয়াড় সংগ্রহ, আঞ্চলিক ইভেন্ট ও স্বেচ্ছাসেবক দল পরিচালনা।",
+          },
+          {
+            id: 5,
+            initials: "MRDR",
+            image: "/images/rakib.png",
+            name: "রাকিবুল হাসান চৌধুরী",
+            role: "পরিচালক, মার্কেটিং",
+            bio: "সংগঠনের আর্থিক স্বচ্ছতা, টুর্নামেন্ট বাজেট এবং ক্রীড়া ও শিক্ষা বৃত্তি তহবিল পরিচালনা।",
           }
         ],
       },
@@ -145,17 +153,37 @@ export const translations = {
         ],
       },
       events: {
-        tag: "ইভেন্টস ও প্রতিযোগিতা",
-        title: "টুর্নামেন্ট ও কার্যক্রমসমূহ",
-        subtitle: "আমাদের আসন্ন এবং সফলভাবে সম্পন্ন হওয়া ক্রীড়া প্রতিযোগিতা, ছবি ও বিবরণ।",
+        tag: "ইভেন্টস ও প্রশিক্ষণ",
+        title: "টুর্নামেন্ট ও একাডেমি কার্যক্রম",
+        subtitle: "জাতীয় লিগে অংশগ্রহণ থেকে শুরু করে তৃণমূল প্রশিক্ষণ—আমাদের মাঠের সকল আয়োজন।",
         all: "সকল ইভেন্ট",
         upcoming: "আসন্ন",
         completed: "সম্পন্ন",
         viewAll: "সব টুর্নামেন্ট দেখুন",
-        photoLabel: "ইভেন্ট ফটো স্লট",
+        photoLabel: "ইভেন্ট ফটো",
+        tabTournaments: "টুর্নামেন্ট ও প্রতিযোগিতা",
+        tabTraining: "একাডেমি প্রশিক্ষণ ক্যাম্প",
+        spotlight: {
+          badge: "জাতীয় লিগ স্পটলাইট • বাফুফে লাইসেন্সিং",
+          title: "বাফুফে ওমেন্স ফুটবল লিগ ২০২৬–২৭",
+          subtitle:
+            "বাংলাদেশ ফুটবল ফেডারেশনের (বাফুফে) ক্লাব লাইসেন্সিং প্রক্রিয়ায় মনোনীত হয়ে আসন্ন 'ওমেন্স ফুটবল লিগ ২০২৬–২৭'-এ অংশগ্রহণ করতে যাচ্ছে আর্কস ক্রীড়া একাডেমী।",
+          refNo: "সূত্র: ৩৭৩৬/বাফুফে-ক্লাব লাইসেন্সিং/২০২৬ • তারিখ: ১১-১০-২০২৬",
+          highlights: [
+            "বাফুফে First Instance Body (FIB) কর্তৃক মনোনীত",
+            "জাতীয় পর্যায়ের ওমেন্স ফুটবল লিগ ২০২৬–২৭ আসর",
+            "নারী ফুটবলারদের পেশাদার মঞ্চে তুলে ধরার ঐতিহাসিক পদক্ষেপ",
+          ],
+          viewLetterBtn: "অফিশিয়াল বাফুফে চিঠি দেখুন",
+          registerBtn: "নারী দলে ট্রায়াল / যোগাযোগ",
+          teamImage: "/images/bafufe.png", // যেমন: "/images/wfl-team.jpg"
+          letterImage: "/images/bff-notice.jpeg", // আপনার সংযুক্ত চিঠির ছবি
+          letterCaption: "বাংলাদেশ ফুটবল ফেডারেশন (বাফুফে) কর্তৃক প্রেরিত অফিশিয়াল পত্র (১১-১০-২০২৬)",
+        },
         items: [
           {
             id: 1,
+            image: "", // যেমন: "/images/event-1.jpg"
             title: "আরাফাত রহমান কোকো স্মৃতি টি-২০ ক্রিকেট টুর্নামেন্ট",
             date: "জানুয়ারি ২০২৭",
             location: "ঢাকা জেলা স্টেডিয়াম মাঠ",
@@ -169,6 +197,7 @@ export const translations = {
           },
           {
             id: 2,
+            image: "",
             title: "আর্কস অনূর্ধ্ব-১৮ যুব ফুটবল চ্যাম্পিয়নশিপ",
             date: "ফেব্রুয়ারি ২০২৭",
             location: "নয়াপল্টন ও মতিঝিল ক্রীড়া কমপ্লেক্স",
@@ -182,6 +211,7 @@ export const translations = {
           },
           {
             id: 3,
+            image: "",
             title: "আন্তঃওয়ার্ড ব্যাডমিন্টন ও ইনডোর গেমস উৎসব",
             date: "ডিসেম্বর ২০২৫",
             location: "ঢাকা মহানগর",
@@ -195,6 +225,7 @@ export const translations = {
           },
           {
             id: 4,
+            image: "",
             title: "তৃণমূল প্রতিভা অন্বেষণ ও ফ্রি ক্রীড়া সামগ্রী বিতরণ",
             date: "অক্টোবর ২০২৫",
             location: "৮৭ মরিয়ম ভিলা সংলগ্ন মাঠ ও বিভিন্ন স্কুল",
@@ -215,18 +246,27 @@ export const translations = {
           "দক্ষ কোচ ও আধুনিক প্রশিক্ষণ পদ্ধতির মাধ্যমে ভবিষ্যতের চ্যাম্পিয়ন গড়ে তোলার মঞ্চ।",
         programs: [
           {
+            image: "", // যেমন: "/images/training-1.jpg"
+            badge: "ভর্তি চলছে",
+            gradient: "linear-gradient(135deg, #006A4E 0%, #022C22 100%)",
             title: "ক্রিকেট কোচিং ক্যাম্প (অনূর্ধ্ব-১৪, ১৬ ও ১৮)",
             schedule: "শুক্র, শনি ও মঙ্গলবার • সকাল ৭:০০ - ১০:০০",
             desc: "ব্যাটিং, বোলিং, ফিল্ডিং টেকনিক এবং ম্যাচ টেম্পারামেন্টের ওপর নিবিড় প্রশিক্ষণ।",
           },
           {
-            title: "ফুটবল ডেভেলপমেন্ট প্রোগ্রাম",
+            image: "",
+            badge: "নারী ও যুব দল",
+            gradient: "linear-gradient(135deg, #DC2626 0%, #7F1D1D 100%)",
+            title: "ফুটবল ও ওমেন্স লিগ স্কোয়াড ট্রেনিং",
             schedule: "বৃহস্পতি, শুক্র ও সোমবার • বিকাল ৩:৩০ - ৫:৩০",
-            desc: "বল কন্ট্রোল, পাসিং, ফিটনেস এবং ট্যাকটিক্যাল গেম প্ল্যানিং সেশন।",
+            desc: "বল কন্ট্রোল, পাসিং, ম্যাচ ফিটনেস এবং পেশাদার লিগের উপযোগী ট্যাকটিক্যাল গেম প্ল্যানিং।",
           },
           {
+            image: "",
+            badge: "সাপ্তাহিক ওয়ার্কশপ",
+            gradient: "linear-gradient(135deg, #044D39 0%, #B45309 100%)",
             title: "শারীরিক ফিটনেস ও স্পোর্টস এডুকেশন",
-            schedule: "সাপ্তাহিক বিশেষ সেশন",
+            schedule: "প্রতি শনিবার বিশেষ সেশন",
             desc: "খেলোয়াড়দের ফিটনেস, পুষ্টি সচেতনতা, ইনজুরি প্রতিরোধ ও একাডেমিক দিকনির্দেশনা।",
           },
         ],
@@ -364,8 +404,8 @@ export const translations = {
     en: {
       brand: {
         songshad: "Arafat Rahman Koko Krira Songshad",
-        academy: "ARKS Krira Academy",
-        short: "ARKS",
+        academy: "ARKKS Krira Academy",
+        short: "ARKKS",
         motto: "Sports • Education • Youth",
         est: "Est. 2017",
       },
@@ -373,14 +413,14 @@ export const translations = {
         home: "Home",
         about: "About Us",
         events: "Tournaments",
-        training: "Academy & Training",
+        training: "ARKKS Krira Academy",
         gallery: "Gallery",
         news: "News & Notice",
         contact: "Contact",
         joinBtn: "Join / Enroll",
       },
       hero: {
-        badge: "Arafat Rahman Koko Krira Songshad • ARKS Krira Academy",
+        badge: "Arafat Rahman Koko Krira Songshad",
         title: "Building a Stronger Generation Through Sports, Education & Youth",
         subtitle:
           "Dedicated to discovering grassroots sporting talent, providing structured coaching at ARKS Krira Academy, and empowering youth with discipline and purpose.",
@@ -461,7 +501,7 @@ export const translations = {
             id: 2,
             initials: "SVP",
             image: "/images/arif.png",
-            name: "[Vice President Name]",
+            name: "Ariful Haque Choudhury",
             role: "Vice President",
             bio: "Leads tournament coordination, inter-club partnerships, and youth sports outreach programs.",
           },
@@ -469,17 +509,25 @@ export const translations = {
             id: 3,
             initials: "GS",
             image: "/images/kokoaca1.png",
-            name: "[General Secretary Name]",
-            role: "General Secretary",
+            name: "Mr. Md Shamsuddin Bhuiya",
+            role: "General Secretary, ARKKS Academy",
             bio: "Oversees day-to-day organization operations, membership administration, and academy governance.",
           },
           {
             id: 4,
-            initials: "ORG",
+            initials: "M",
             image: "/images/kokoaca2.png",
-            name: "[Organizing Secretary Name]",
-            role: "Organizing Secretary",
+            name: "Kafil Uddin Ahmed",
+            role: "Manager, ARKKS Women Football Team",
             bio: "Coordinates grassroots talent scouting, regional events, and volunteer operations.",
+          },
+          {
+            id: 5,
+            initials: "MRDR",
+            image: "/images/rakib.png",
+            name: "Rakibul Hasan Chowdhury",
+            role: "Director, Marketing",
+            bio: "Manages financial transparency,event budgets and sports-education scholership funds.",
           }
         ],
       },
@@ -507,17 +555,37 @@ export const translations = {
         ],
       },
       events: {
-        tag: "Competitions & Events",
-        title: "Tournaments & Activities",
-        subtitle: "Explore our upcoming competitions, event photos, and highlights from past tournaments.",
+        tag: "Tournaments & Training",
+        title: "Competitions & Academy Showcase",
+        subtitle: "From competing in the national BFF Women's Football League to grassroots coaching camps.",
         all: "All Events",
         upcoming: "Upcoming",
         completed: "Completed",
         viewAll: "View All Tournaments",
-        photoLabel: "Event Photo Slot",
+        photoLabel: "Event Photo",
+        tabTournaments: "Tournaments & Leagues",
+        tabTraining: "Academy Training Camps",
+        spotlight: {
+          badge: "NATIONAL LEAGUE SPOTLIGHT • BFF CLUB LICENSING",
+          title: "BFF Women's Football League 2026–27",
+          subtitle:
+            "ARKKS Krira Academy is stepping onto the national stage after receiving official nomination under the Bangladesh Football Federation (BFF) Club Licensing pathway for the Women's Football League 2026–27.",
+          refNo: "Ref: 3736/BFF-Club Licensing/2026 • Date: 11 Oct 2026",
+          highlights: [
+            "Evaluated by BFF First Instance Body (FIB)",
+            "National Women's Football League 2026–27 Entry",
+            "Empowering women athletes across Bangladesh",
+          ],
+          viewLetterBtn: "View Official BFF Letter",
+          registerBtn: "Women's Squad / Trials",
+          teamImage: "/images/bafufe.png", // e.g. "/images/wfl-team.jpg"
+          letterImage: "/images/bff-notice.jpeg", // Save your attached BFF letter here
+          letterCaption: "Official BFF Club Licensing Letter addressed to General Secretary, ARKKS Krira Academy (11-10-2026)",
+        },
         items: [
           {
             id: 1,
+            image: "", // e.g. "/images/event-1.jpg"
             title: "Arafat Rahman Koko Memorial T20 Cricket Tournament",
             date: "January 2027",
             location: "Dhaka District Stadium Ground",
@@ -531,6 +599,7 @@ export const translations = {
           },
           {
             id: 2,
+            image: "",
             title: "ARKS U-18 Youth Football Championship",
             date: "February 2027",
             location: "Noyapatan & Motijheel Sports Complex",
@@ -540,10 +609,11 @@ export const translations = {
             highlight: "Emerging Player of the Tournament Award",
             gradient: "linear-gradient(135deg, #DC2626 0%, #7F1D1D 100%)",
             description:
-              "Annual youth football showcase organized by ARKS Krira Academy to spotlight rising football talent.",
+              "Annual youth football showcase organized by ARKKS Krira Academy to spotlight rising football talent.",
           },
           {
             id: 3,
+            image: "",
             title: "Inter-Ward Badminton & Indoor Games Festival",
             date: "December 2025",
             location: "Dhaka Metro",
@@ -557,6 +627,7 @@ export const translations = {
           },
           {
             id: 4,
+            image: "",
             title: "Grassroots Talent Hunt & Sports Gear Distribution",
             date: "October 2025",
             location: "87 Moriom Villa Ground & Partner Schools",
@@ -571,22 +642,31 @@ export const translations = {
         ],
       },
       training: {
-        tag: "ARKS Krira Academy",
+        tag: "ARKKS Krira Academy",
         title: "Academy & Training Programs",
         subtitle:
           "Developing tomorrow's champions with experienced coaches, discipline, and modern drills.",
         programs: [
           {
+            image: "", // e.g. "/images/training-1.jpg"
+            badge: "Admissions Open",
+            gradient: "linear-gradient(135deg, #006A4E 0%, #022C22 100%)",
             title: "Cricket Coaching Camp (U-14, U-16 & U-18)",
             schedule: "Fri, Sat & Tue • 7:00 AM – 10:00 AM",
             desc: "Focused training on batting mechanics, pace & spin bowling, fielding agility, and match awareness.",
           },
           {
-            title: "Football Development Program",
+            image: "",
+            badge: "Women's & Youth",
+            gradient: "linear-gradient(135deg, #DC2626 0%, #7F1D1D 100%)",
+            title: "Football & Women's League Squad Training",
             schedule: "Thu, Fri & Mon • 3:30 PM – 5:30 PM",
-            desc: "Ball mastery, passing combinations, endurance conditioning, and tactical team play.",
+            desc: "Ball mastery, passing combinations, endurance conditioning, and tactical match preparation.",
           },
           {
+            image: "",
+            badge: "Weekly Workshop",
+            gradient: "linear-gradient(135deg, #044D39 0%, #B45309 100%)",
             title: "Physical Fitness & Sports Education",
             schedule: "Weekly Special Workshops",
             desc: "Strength conditioning, nutrition guidance, injury prevention, and academic mentorship.",

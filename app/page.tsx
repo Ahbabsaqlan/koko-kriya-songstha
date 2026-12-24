@@ -17,6 +17,9 @@ import {
   ChevronRight,
   Plus,
   X,
+  FileText,
+  Clock,
+  ZoomIn,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { translations } from "@/data/translations";
@@ -152,6 +155,12 @@ export default function HomePage() {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   };
+
+  const [showcaseTab, setShowcaseTab] = useState<"tournaments" | "training">(
+    "tournaments"
+  );
+  const [showBffLetter, setShowBffLetter] = useState(false);
+
   return (
     <div>
       {/* 1. HERO SECTION */}
@@ -760,85 +769,338 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* 5. COMPETITIONS & EVENTS (With Photo Banners & Details) */}
-      <section className="max-w-7xl mx-auto px-4 py-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      {/* 5. WOW TOURNAMENTS & TRAINING SHOWCASE (With BFF Women's League Spotlight) */}
+      <section className="max-w-7xl mx-auto px-4 py-20">
+        {/* Section Header + Mode Switcher */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <span className="bd-text-red font-bold text-sm uppercase tracking-wider">
               {t.events.tag}
             </span>
-            <h2 className="text-3xl font-extrabold bd-text-green mt-1">
+            <h2 className="text-3xl md:text-4xl font-extrabold bd-text-green mt-1">
               {t.events.title}
             </h2>
-            <p className="text-slate-600 mt-2 text-sm">{t.events.subtitle}</p>
+            <p className="text-slate-600 mt-2 text-sm md:text-base max-w-2xl">
+              {t.events.subtitle}
+            </p>
           </div>
+
           <Link
-            href="/events"
+            href={showcaseTab === "tournaments" ? "/events" : "/training"}
             className="text-sm font-bold bd-text-green bd-hover-text-red flex items-center gap-1 shrink-0"
           >
             {t.events.viewAll} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {t.events.items.slice(0, 4).map((event) => (
-            <div
-              key={event.id}
-              className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition"
-            >
-              {/* Event Photo Banner */}
-              <div
-                style={{ background: event.gradient }}
-                className="h-44 p-5 flex flex-col justify-between text-white relative"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm">
-                    {event.category}
-                  </span>
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bd-bg-red text-white">
-                    {event.status === "upcoming"
-                      ? t.events.upcoming
-                      : t.events.completed}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-white/80">
-                  <span className="flex items-center gap-1.5 font-semibold">
-                    <Camera className="w-4 h-4 bd-text-gold" />
-                    {t.events.photoLabel}
-                  </span>
-                  <span className="font-bold bd-text-gold">{event.format}</span>
-                </div>
+        {/* FEATURED NATIONAL SPOTLIGHT: BFF WOMEN'S FOOTBALL LEAGUE 2026-27 */}
+        <div className="wow-spotlight-bg rounded-3xl p-6 sm:p-10 text-white shadow-2xl mb-12 relative overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Info */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2.5 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full">
+                <span className="w-2.5 h-2.5 rounded-full bd-bg-red live-pulse-dot inline-block" />
+                <span className="text-xs font-extrabold bd-text-gold tracking-wider uppercase">
+                  {t.events.spotlight.badge}
+                </span>
               </div>
 
-              {/* Event Content & Details */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">
-                    {event.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 mb-4">
-                    {event.description}
-                  </p>
-                </div>
+              <h3 className="text-2xl sm:text-4xl font-extrabold leading-tight">
+                {t.events.spotlight.title}
+              </h3>
 
-                <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600 font-medium">
-                  <div className="flex flex-wrap gap-4">
-                    <span className="flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4 bd-text-red" /> {event.date}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 bd-text-green" /> {event.location}
-                    </span>
+              <p className="text-slate-100 text-sm sm:text-base leading-relaxed">
+                {t.events.spotlight.subtitle}
+              </p>
+
+              <p className="text-xs font-semibold text-amber-300/90">
+                {t.events.spotlight.refNo}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                {t.events.spotlight.highlights.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-white/10 border border-white/15 rounded-xl p-3 text-xs font-semibold flex items-start gap-2"
+                  >
+                    <CheckCircle2 className="w-4 h-4 bd-text-gold shrink-0 mt-0.5" />
+                    <span>{item}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 bd-text-green font-bold">
-                    <Award className="w-4 h-4 bd-text-red" /> {event.highlight}
-                  </div>
-                </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  onClick={() => setShowBffLetter(true)}
+                  className="bd-bg-red text-white font-bold text-sm px-5 py-3 rounded-xl shadow-lg flex items-center gap-2 cursor-pointer transition"
+                >
+                  <FileText className="w-4 h-4" />
+                  {t.events.spotlight.viewLetterBtn}
+                </button>
+                <Link
+                  href="/contact"
+                  className="bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm px-5 py-3 rounded-xl transition flex items-center gap-2"
+                >
+                  {t.events.spotlight.registerBtn}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
-          ))}
+
+            {/* Right Visual: Team Photo + Floating Tilted Official BFF Letter Thumbnail */}
+            <div className="lg:col-span-5 relative pb-6 pr-3">
+              <div className="h-72 sm:h-80 w-full rounded-2xl overflow-hidden border-2 border-white/20 bg-black/25 shadow-xl relative">
+                {t.events.spotlight.teamImage ? (
+                  <img
+                    src={t.events.spotlight.teamImage}
+                    alt={t.events.spotlight.title}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                    <Trophy className="w-16 h-16 bd-text-gold opacity-80 mb-3" />
+                    <p className="font-extrabold text-lg">
+                      {t.events.spotlight.title}
+                    </p>
+                    <p className="text-xs text-white/70 mt-1">
+                      {lang === "bn"
+                        ? "টিপ: public/images/wfl-team.jpg এ দলের ছবি যুক্ত করুন"
+                        : "Tip: Add team photo at public/images/wfl-team.jpg"}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Floating Official BFF Letter Preview Thumbnail */}
+              <button
+                onClick={() => setShowBffLetter(true)}
+                title={t.events.spotlight.viewLetterBtn}
+                className="wow-letter-thumb absolute bottom-0 right-0 w-28 sm:w-32 h-36 sm:h-40 rounded-xl bg-white p-1.5 shadow-2xl border-2 border-amber-400 overflow-hidden cursor-pointer group text-left"
+              >
+                <img
+                  src={t.events.spotlight.letterImage}
+                  alt="Official BFF Letter"
+                  className="w-full h-full object-cover object-top rounded-lg"
+                />
+                <span className="absolute inset-x-1.5 bottom-1.5 bg-black/75 text-white text-[10px] font-bold py-1 px-2 rounded-md flex items-center justify-center gap-1">
+                  <ZoomIn className="w-3 h-3 bd-text-gold" />
+                  BFF Letter
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
+
+        {/* Interactive Tab Switcher: Tournaments vs Academy Training */}
+        <div className="flex justify-center mb-10">
+          <div className="inline-flex bg-white p-1.5 rounded-full border border-slate-200 shadow-sm gap-1">
+            <button
+              onClick={() => setShowcaseTab("tournaments")}
+              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-2 ${
+                showcaseTab === "tournaments"
+                  ? "bd-bg-green text-white shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <Trophy className="w-4 h-4" />
+              {t.events.tabTournaments}
+            </button>
+            <button
+              onClick={() => setShowcaseTab("training")}
+              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-2 ${
+                showcaseTab === "training"
+                  ? "bd-bg-green text-white shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <Award className="w-4 h-4" />
+              {t.events.tabTraining}
+            </button>
+          </div>
+        </div>
+
+        {/* Tab 1: Tournaments Grid (With Real Photo Support) */}
+        {showcaseTab === "tournaments" ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {t.events.items.map((event) => (
+              <div
+                key={event.id}
+                className="group bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all duration-300"
+              >
+                <div
+                  style={!event.image ? { background: event.gradient } : undefined}
+                  className="h-52 relative overflow-hidden"
+                >
+                  {event.image ? (
+                    <img
+                      src={event.image}
+                      alt={event.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <Camera className="w-14 h-14 text-white/20" />
+                    </div>
+                  )}
+
+                  <div
+                    className="absolute inset-0 p-5 flex flex-col justify-between text-white"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(2, 27, 20, 0.85) 0%, rgba(0, 0, 0, 0.15) 100%)",
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm">
+                        {event.category}
+                      </span>
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bd-bg-red text-white">
+                        {event.status === "upcoming"
+                          ? t.events.upcoming
+                          : t.events.completed}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs text-white/90">
+                      <span className="flex items-center gap-1.5 font-semibold">
+                        <Camera className="w-4 h-4 bd-text-gold" />
+                        {t.events.photoLabel}
+                      </span>
+                      <span className="font-bold bd-text-gold">
+                        {event.format}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">
+                      {event.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 mb-4">
+                      {event.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600 font-medium">
+                    <div className="flex flex-wrap gap-4">
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="w-4 h-4 bd-text-red" /> {event.date}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <MapPin className="w-4 h-4 bd-text-green" />{" "}
+                        {event.location}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5 bd-text-green font-bold">
+                      <Award className="w-4 h-4 bd-text-red" />{" "}
+                      {event.highlight}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          /* Tab 2: Academy & Training Programs (With Real Photo Support) */
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {t.training.programs.map((prog, idx) => (
+              <div
+                key={idx}
+                className="group bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all duration-300"
+              >
+                <div
+                  style={!prog.image ? { background: prog.gradient } : undefined}
+                  className="h-48 relative overflow-hidden"
+                >
+                  {prog.image ? (
+                    <img
+                      src={prog.image}
+                      alt={prog.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <Award className="w-14 h-14 text-white/25" />
+                    </div>
+                  )}
+
+                  <div className="absolute top-4 left-4">
+                    <span className="bd-bg-red text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                      {prog.badge}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-lg font-extrabold bd-text-green mb-2">
+                      {prog.title}
+                    </h3>
+                    <p className="text-xs font-bold bd-text-red flex items-center gap-1.5 mb-3">
+                      <Clock className="w-4 h-4 shrink-0" />
+                      <span>{prog.schedule}</span>
+                    </p>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                      {prog.desc}
+                    </p>
+                  </div>
+
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold bd-text-green bd-hover-text-red transition"
+                  >
+                    {t.training.enrollBtn} <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Official BFF Letter Full-Screen Lightbox Modal */}
+        {showBffLetter && (
+          <div
+            onClick={() => setShowBffLetter(false)}
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl"
+            >
+              <div className="bd-bg-green text-white px-6 py-4 flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold bd-text-gold uppercase">
+                    Bangladesh Football Federation (BFF)
+                  </p>
+                  <p className="text-sm font-extrabold">
+                    {t.events.spotlight.title}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowBffLetter(false)}
+                  aria-label="Close Letter"
+                  className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center hover:bg-white hover:text-slate-900 transition cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="max-h-[75vh] overflow-y-auto bg-slate-100 p-4 flex justify-center">
+                <img
+                  src={t.events.spotlight.letterImage}
+                  alt={t.events.spotlight.letterCaption}
+                  className="w-full h-auto rounded-xl shadow"
+                />
+              </div>
+
+              <div className="px-6 py-3 bg-white border-t border-slate-200 text-xs text-slate-600 font-medium text-center">
+                {t.events.spotlight.letterCaption}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* 6. CTA BANNER (Same as before) */}

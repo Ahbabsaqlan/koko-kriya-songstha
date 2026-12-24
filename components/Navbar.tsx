@@ -37,13 +37,13 @@ export default function Navbar() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <a
+            {/* <a
               href="tel:01611620640"
               className="flex items-center gap-1 bd-hover-text-gold transition"
             >
               <Phone className="w-3 h-3" />
               <span>01611620640</span>
-            </a>
+            </a> */}
             <span className="hidden md:inline opacity-40">|</span>
             <a
               href="mailto:arkks2017@gmail.com"
@@ -60,16 +60,16 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-full border-2 bd-border-green bd-bg-green-soft flex items-center justify-center shadow-sm shrink-0">
             <span className="bd-text-green font-extrabold text-xs tracking-tighter">
-              ARKS
+              ARKKS
             </span>
           </div>
           <div>
             <p className="bd-text-green font-extrabold text-base md:text-lg leading-tight">
               {t.brand.songshad}
             </p>
-            <p className="bd-text-red font-bold text-xs tracking-wide uppercase">
+            {/* <p className="bd-text-red font-bold text-xs tracking-wide uppercase">
               {t.brand.academy}
-            </p>
+            </p> */}
           </div>
         </Link>
 
