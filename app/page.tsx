@@ -60,11 +60,11 @@ export default function HomePage() {
   const [activeBioStep, setActiveBioStep] = useState(0);
   const bioRunwayRef = useRef<HTMLElement | null>(null);
   const totalBioSteps = t.legacy.chapters.length;
-  const bioAngles = ["-2.5deg", "2.2deg", "-1.8deg", "2deg"];
+  const bioAngles = ["-2deg", "1.8deg", "-1.5deg", "1.8deg"];
 
   useEffect(() => {
     const handleScroll = () => {
-      if (!bioRunwayRef.current || window.innerWidth < 1024) return;
+      if (!bioRunwayRef.current) return;
       const rect = bioRunwayRef.current.getBoundingClientRect();
       const scrollable = rect.height - window.innerHeight;
       if (scrollable <= 0) return;
@@ -78,13 +78,18 @@ export default function HomePage() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, [totalBioSteps]);
 
   const goToBioStep = (idx: number) => {
     setActiveBioStep(idx);
-    if (bioRunwayRef.current && window.innerWidth >= 1024) {
+    if (bioRunwayRef.current) {
       const rect = bioRunwayRef.current.getBoundingClientRect();
       const scrollable = rect.height - window.innerHeight;
       if (scrollable > 0) {
@@ -103,6 +108,50 @@ export default function HomePage() {
       .match(/[^।.]+[।.]?/g)
       ?.map((s) => s.trim())
       .filter(Boolean) ?? [activeChapter.text];
+
+  // Intelligent Workflow Executive Members (Appear & Disappear on Scroll)
+  const [visibleMembers, setVisibleMembers] = useState<Record<number, boolean>>({
+    0: true,
+  });
+  const [activeExecIndex, setActiveExecIndex] = useState(0);
+  const execCardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const idx = Number(entry.target.getAttribute("data-exec-index"));
+          if (Number.isNaN(idx)) return;
+
+          setVisibleMembers((prev) => ({
+            ...prev,
+            [idx]: entry.isIntersecting,
+          }));
+
+          if (entry.isIntersecting) {
+            setActiveExecIndex(idx);
+          }
+        });
+      },
+      {
+        rootMargin: "-6% 0px -6% 0px",
+        threshold: 0.12,
+      }
+    );
+
+    execCardRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [lang]);
+
+  const scrollToMember = (idx: number) => {
+    const el = execCardRefs.current[idx];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
   return (
     <div>
       {/* 1. HERO SECTION */}
@@ -365,72 +414,121 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. EXECUTIVE MEMBERS INTRODUCTION */}
-      <section className="max-w-6xl mx-auto px-4 py-16">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="bd-text-red font-bold text-sm uppercase tracking-wider">
-            {t.executive.tag}
-          </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold bd-text-green mt-2">
-            {t.executive.title}
-          </h2>
-          <p className="text-slate-600 mt-3">{t.executive.subtitle}</p>
-        </div>
+      {/* 3. EXECUTIVE MEMBERS INTRODUCTION (Intelligent Workflow Scroll Style) */}
+      <section className="max-w-7xl mx-auto px-4 py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* LEFT: Sticky Header & Interactive Member Index */}
+          <div className="lg:col-span-5 exec-sticky-sidebar">
+            <span className="bd-text-red font-bold text-sm uppercase tracking-wider">
+              {t.executive.tag}
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold bd-text-green mt-2 leading-tight">
+              {t.executive.title}
+            </h2>
+            <p className="text-slate-600 mt-3 text-base leading-relaxed">
+              {t.executive.subtitle}
+            </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-          {t.executive.members.map((member) => (
-            <div
-              key={member.id}
-              className="group bg-white rounded-3xl p-3.5 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
-            >
-              {/* Modern Inset Portrait Frame (4:5 Ratio) */}
-              <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bd-card-gradient">
-                {member.image ? (
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center text-white p-6">
-                    <div className="w-32 h-32 rounded-full border-4 border-amber-400/50 bg-white/10 flex flex-col items-center justify-center group-hover:scale-105 transition-transform duration-500">
-                      <UserCheck className="w-12 h-12 bd-text-gold mb-1" />
-                      <span className="text-xs font-extrabold tracking-widest uppercase text-white/90">
-                        {member.initials}
+            {/* Workflow Step List (Desktop) */}
+            <div className="hidden lg:block mt-8 space-y-2.5">
+              {t.executive.members.map((member, idx) => {
+                const isActive = activeExecIndex === idx;
+                return (
+                  <button
+                    key={member.id}
+                    onClick={() => scrollToMember(idx)}
+                    className={`w-full text-left px-4 py-3 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                      isActive
+                        ? "bd-bg-green text-white shadow-md border-transparent"
+                        : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className={`text-xs font-extrabold px-2 py-0.5 rounded-md ${
+                          isActive
+                            ? "bd-bg-red text-white"
+                            : "bg-slate-100 text-slate-500"
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span className="font-bold text-sm truncate">
+                        {member.role}
                       </span>
                     </div>
-                    <span className="mt-4 text-xs font-medium text-white/80 bg-white/10 px-3 py-1 rounded-full border border-white/15">
-                      {t.executive.photoTip}
-                    </span>
-                  </div>
-                )}
-
-                {/* Subtle Bottom Gradient & Floating Role Pill */}
-                <div
-                  className="absolute inset-x-0 bottom-0 h-24 pointer-events-none"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(2, 27, 20, 0.75) 0%, transparent 100%)",
-                  }}
-                />
-                <div className="absolute bottom-3.5 left-3.5">
-                  <span className="bd-bg-red text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md inline-block">
-                    {member.role}
-                  </span>
-                </div>
-              </div>
-
-              {/* Clean Card Body (No Footer) */}
-              <div className="px-2.5 pt-5 pb-3">
-                <h3 className="text-xl font-extrabold bd-text-green mb-1.5">
-                  {member.name}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {member.bio}
-                </p>
-              </div>
+                    <span
+                      className={`w-2 h-2 rounded-full shrink-0 ${
+                        isActive ? "bg-amber-400" : "bg-slate-300"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
-          ))}
+          </div>
+
+          {/* RIGHT: Cards That Appear & Disappear on Scroll */}
+          <div className="lg:col-span-7 space-y-7">
+            {t.executive.members.map((member, idx) => {
+              const isVisible = !!visibleMembers[idx];
+              return (
+                <div
+                  key={member.id}
+                  data-exec-index={idx}
+                  ref={(el) => {
+                    execCardRefs.current[idx] = el;
+                  }}
+                  className={`exec-workflow-card ${
+                    isVisible ? "is-visible" : ""
+                  } bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-md hover:shadow-xl flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-stretch`}
+                >
+                  {/* Large Highlighted Portrait Box */}
+                  <div className="exec-portrait-box relative rounded-2xl overflow-hidden bd-card-gradient">
+                    {member.image ? (
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center text-white p-5">
+                        <div className="w-24 h-24 rounded-full border-4 border-amber-400/50 bg-white/10 flex flex-col items-center justify-center">
+                          <UserCheck className="w-10 h-10 bd-text-gold mb-1" />
+                          <span className="text-[10px] font-extrabold tracking-widest uppercase text-white/90">
+                            {member.initials}
+                          </span>
+                        </div>
+                        <span className="mt-3 text-[11px] text-center font-medium text-white/80 bg-white/10 px-3 py-1 rounded-full border border-white/15">
+                          {t.executive.photoTip}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Member Info Side (Clean, No Footer) */}
+                  <div className="flex-1 flex flex-col justify-center py-2 text-center sm:text-left">
+                    <div className="flex items-center justify-center sm:justify-start gap-2.5 mb-3">
+                      <span className="text-xs font-extrabold bd-text-green bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                        0{idx + 1}
+                      </span>
+                      <span className="bd-bg-red text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-sm">
+                        {member.role}
+                      </span>
+                    </div>
+
+                    <h3 className="text-2xl font-extrabold bd-text-green mb-2">
+                      {member.name}
+                    </h3>
+
+                    <p className="text-sm md:text-base text-slate-600 leading-relaxed">
+                      {member.bio}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
