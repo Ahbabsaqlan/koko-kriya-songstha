@@ -161,6 +161,83 @@ export default function HomePage() {
   );
   const [showBffLetter, setShowBffLetter] = useState(false);
 
+  // Team Players Gallery state (Auto-Sliding Right-to-Left Loop)
+  const [activePlayerId, setActivePlayerId] = useState<number | null>(null);
+  const [isPlayersPaused, setIsPlayersPaused] = useState(false);
+  const playerScrollRef = useRef<HTMLDivElement>(null);
+  const pauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const loopedPlayers = [...t.squad.players, ...t.squad.players];
+
+  const activePlayer =
+    activePlayerId !== null
+      ? t.squad.players.find((p) => p.id === activePlayerId) ?? null
+      : null;
+
+  useEffect(() => {
+    const el = playerScrollRef.current;
+    if (!el || isPlayersPaused || activePlayerId !== null) return;
+
+    let rafId: number;
+    let lastTime = performance.now();
+    let carry = 0;
+    const speedPxPerSec = 60; // Increase for faster slide, decrease for slower
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      carry += speedPxPerSec * dt;
+      if (carry >= 1) {
+        const step = Math.floor(carry);
+        carry -= step;
+        el.scrollLeft += step;
+
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > 0 && el.scrollLeft >= halfWidth) {
+          el.scrollLeft -= halfWidth;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isPlayersPaused, activePlayerId, lang]);
+
+  const scrollPlayers = (direction: "left" | "right") => {
+    const el = playerScrollRef.current;
+    if (!el) return;
+
+    setIsPlayersPaused(true);
+    if (pauseTimeoutRef.current) clearTimeout(pauseTimeoutRef.current);
+
+    const halfWidth = el.scrollWidth / 2;
+    if (direction === "left" && el.scrollLeft < 50 && halfWidth > 0) {
+      el.scrollLeft = halfWidth;
+    }
+
+    el.scrollBy({
+      left: direction === "left" ? -380 : 380,
+      behavior: "smooth",
+    });
+
+    pauseTimeoutRef.current = setTimeout(() => {
+      setIsPlayersPaused(false);
+    }, 900);
+  };
+
+  const navigatePlayerLightbox = (direction: "prev" | "next") => {
+    if (activePlayerId === null || t.squad.players.length === 0) return;
+    const currentIndex = t.squad.players.findIndex((p) => p.id === activePlayerId);
+    const nextIndex =
+      direction === "next"
+        ? (currentIndex + 1) % t.squad.players.length
+        : (currentIndex - 1 + t.squad.players.length) % t.squad.players.length;
+    setActivePlayerId(t.squad.players[nextIndex].id);
+  };
+
   return (
     <div>
       {/* 1. HERO SECTION */}
@@ -890,7 +967,136 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        
+        {/* TEAM PLAYERS PHOTO GALLERY (Big Clean Cards, Horizontal Slide) */}
+      <section className="py-16 bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4">
+          {/* Header + Scroll Arrows */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+            <div className="max-w-xl">
+              <span className="bd-text-red font-bold text-sm uppercase tracking-wider">
+                {t.squad.tag}
+              </span>
+              <h2 className="text-3xl md:text-5xl font-extrabold bd-text-green tracking-tight mt-2">
+                {t.squad.title}
+              </h2>
+              <p className="text-slate-600 mt-3 text-base">
+                {t.squad.subtitle}
+              </p>
+            </div>
 
+            {/* Left / Right Circular Navigation Arrows */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => scrollPlayers("left")}
+                aria-label="Scroll Players Left"
+                className="w-11 h-11 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:scale-105 transition cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                onClick={() => scrollPlayers("right")}
+                aria-label="Scroll Players Right"
+                className="w-11 h-11 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:scale-105 transition cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Auto-Sliding Right-to-Left Carousel */}
+          <div
+            ref={playerScrollRef}
+            onMouseEnter={() => setIsPlayersPaused(true)}
+            onMouseLeave={() => setIsPlayersPaused(false)}
+            onTouchStart={() => setIsPlayersPaused(true)}
+            onTouchEnd={() => setIsPlayersPaused(false)}
+            className="flex gap-6 overflow-x-auto no-scrollbar pb-4"
+          >
+            {loopedPlayers.map((player, idx) => (
+              <div
+                key={`${idx}-${player.id}`}
+                onClick={() => setActivePlayerId(player.id)}
+                style={!player.image ? { background: player.gradient } : undefined}
+                className="w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 shrink-0 group relative rounded-3xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500 bg-emerald-950"
+              >
+                {player.image ? (
+                  <img
+                    src={player.image}
+                    alt={player.name}
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center text-white p-6">
+                    <div className="w-24 h-24 rounded-full border-4 border-amber-400/50 bg-white/10 flex items-center justify-center mb-3">
+                      <UserCheck className="w-10 h-10 bd-text-gold" />
+                    </div>
+                    <span className="text-xs font-medium text-white/75 bg-white/10 px-3 py-1 rounded-full border border-white/15">
+                      {t.squad.photoTip}
+                    </span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Clean Full-Screen Lightbox (Click any card to view full size) */}
+        {activePlayer && (
+          <div
+            onClick={() => setActivePlayerId(null)}
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-2xl w-full rounded-3xl overflow-hidden bg-black shadow-2xl border border-white/15"
+            >
+              <button
+                onClick={() => setActivePlayerId(null)}
+                aria-label="Close"
+                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-white hover:text-slate-900 transition cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div
+                style={
+                  !activePlayer.image
+                    ? { background: activePlayer.gradient }
+                    : undefined
+                }
+                className="apple-lightbox-media flex items-center justify-center relative bg-black"
+              >
+                {activePlayer.image ? (
+                  <img
+                    src={activePlayer.image}
+                    alt={activePlayer.name}
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <UserCheck className="w-24 h-24 text-white/25" />
+                )}
+
+                <button
+                  onClick={() => navigatePlayerLightbox("prev")}
+                  aria-label="Previous Player"
+                  className="absolute left-4 w-11 h-11 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-white hover:text-slate-900 transition cursor-pointer"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+                <button
+                  onClick={() => navigatePlayerLightbox("next")}
+                  aria-label="Next Player"
+                  className="absolute right-4 w-11 h-11 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-white hover:text-slate-900 transition cursor-pointer"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+        
         {/* Interactive Tab Switcher: Tournaments vs Academy Training */}
         <div className="flex justify-center mb-10">
           <div className="inline-flex bg-white p-1.5 rounded-full border border-slate-200 shadow-sm gap-1">
@@ -1102,6 +1308,8 @@ export default function HomePage() {
           </div>
         )}
       </section>
+
+      
 
       {/* 6. CTA BANNER (Same as before) */}
       <section className="max-w-7xl mx-auto px-4">
