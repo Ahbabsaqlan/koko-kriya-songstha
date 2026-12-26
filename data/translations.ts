@@ -46,35 +46,39 @@ export const translations = {
         ],
         chapters: [
           {
-            year: "১৯৬৯ – প্রারম্ভিক জীবন",
+            shortTitle: "প্রারম্ভিক জীবন",
+            year: "১৯৬৯ • প্রারম্ভিক জীবন",
             title: "শৈশব ও ক্রীড়ার প্রতি গভীর অনুরাগ",
             text: "১৯৬৯ সালের ১২ আগস্ট জন্ম নেওয়া আরাফাত রহমান কোকো শৈশব থেকেই খেলাধুলার প্রতি গভীরভাবে অনুরক্ত ছিলেন। তরুণ প্রজন্মকে মাঠে ফেরানো এবং ওল্ড ডিওএইচএস স্পোর্টস ক্লাবসহ ঘরোয়া ক্রিকেটের সংগঠনে তিনি নিজেকে নিবেদিত করেছিলেন।",
-            photoCaption: "তরুণ ক্রীড়া সংগঠক আরাফাত রহমান কোকো",
-            image: "/images/koko.webp", // যেমন: "/images/koko-1.jpg"
+            photoCaption: "ক্রীড়া সংগঠক আরাফাত রহমান কোকো",
+            image: "/images/koko.webp",
             gradient: "linear-gradient(135deg, #006A4E 0%, #022C22 100%)",
           },
           {
-            year: "২০০২ – ২০০৫ • বিসিবি",
-            title: "বয়স-ভিত্তিক ও তৃণমূল ক্রিকেটের রূপকার",
-            text: "বাংলাদেশ ক্রিকেট বোর্ডের (বিসিবি) গেমস ডেভেলপমেন্ট কমিটির চেয়ারম্যান হিসেবে দায়িত্ব পালনকালে তিনি অনূর্ধ্ব-১৫, ১৭ ও ১৯ পর্যায়ের নিয়মিত প্রতিযোগিতা ও কোচিং কাঠামো গড়ে তোলেন, যা পরবর্তীতে বাংলাদেশের জাতীয় ক্রিকেট দলের মূল শক্তিতে পরিণত হয়।",
-            photoCaption: "বিসিবি গেমস ডেভেলপমেন্ট ও তৃণমূল ক্রিকেট উদ্যোগ",
-            image: "/images/koko1.webp", // যেমন: "/images/koko-2.jpg"
+            shortTitle: "বিসিবি ও তৃণমূল",
+            year: "২০০২–২০০৫ • বিসিবি",
+            title: "বয়স-ভিত্তিক ক্রিকেট ও স্টেডিয়াম আধুনিকায়ন",
+            text: "বাংলাদেশ ক্রিকেট বোর্ডের (বিসিবি) গেমস ডেভেলপমেন্ট কমিটির চেয়ারম্যান হিসেবে তিনি অনূর্ধ্ব-১৫, ১৭ ও ১৯ ক্রিকেট কাঠামো গড়ে তোলেন। মিরপুর শের-ই-বাংলা ও বগুড়ার শহীদ চান্দু স্টেডিয়ামের উন্নয়নে তাঁর অবদান স্মরণীয়।",
+            photoCaption: "বিসিবি গেমস ডেভেলপমেন্ট ও তৃণমূল ক্রিকেটের রূপকার",
+            image: "/images/koko1.webp",
             gradient: "linear-gradient(135deg, #044D39 0%, #0F172A 100%)",
           },
           {
-            year: "অবকাঠামো উন্নয়ন",
-            title: "আন্তর্জাতিক মানের স্টেডিয়াম আধুনিকায়ন",
-            text: "মিরপুর শের-ই-বাংলা জাতীয় ক্রিকেট স্টেডিয়ামকে বাংলাদেশের ক্রিকেটের প্রাণকেন্দ্রে রূপান্তর এবং বগুড়ার শহীদ চান্দু স্টেডিয়ামসহ দেশের ক্রীড়া অবকাঠামোর আধুনিকায়নে তাঁর দূরদর্শী নেতৃত্ব ও কর্মতৎপরতা আজও ক্রীড়ামোদীদের কাছে স্মরণীয়।",
-            photoCaption: "বাংলাদেশের আধুনিক ক্রিকেট স্টেডিয়াম ও অবকাঠামো স্বপ্ন",
-            image: "/images/koko2.jpeg", // যেমন: "/images/koko-3.jpg"
+            shortTitle: "পরিবার ও মূল্যবোধ",
+            year: "পারিবারিক বন্ধন ও আদর্শ",
+            title: "বিনয়, শৃঙ্খলা ও মানবিক মূল্যবোধ",
+            text: "শহীদ প্রেসিডেন্ট জিয়াউর রহমান ও সাবেক প্রধানমন্ত্রী বেগম খালেদা জিয়ার কনিষ্ঠ পুত্র হয়েও তিনি ছিলেন অত্যন্ত বিনয়ী ও প্রচারবিমুখ। পরিবার, মানবিকতা ও দেশের প্রতি ভালোবাসাই ছিল তাঁর কাজের মূল প্রেরণা।",
+            photoCaption: "পরিবারের সাথে স্মৃতিময় মুহূর্ত",
+            image: "/images/koko2.jpeg",
             gradient: "linear-gradient(135deg, #991B1B 0%, #022C22 100%)",
           },
           {
+            shortTitle: "অম্লান উত্তরাধিকার",
             year: "২০১৫ – অম্লান আদর্শ",
             title: "আর্কস ও আগামী প্রজন্মের অনুপ্রেরণা",
-            text: "২০১৫ সালের ২৪ জানুয়ারি তিনি ইন্তেকাল করলেও তাঁর ক্রীড়াদর্শন বেঁচে আছে 'আরাফাত রহমান কোকো ক্রীড়া সংসদ (আর্কস)' ও 'আর্কস ক্রীড়া একাডেমি'র মাধ্যমে—যেখানে 'ক্রীড়া, শিক্ষা ও তারুণ্য' মন্ত্রে নতুন প্রজন্ম গড়ে উঠছে।",
-            photoCaption: "তাঁর আদর্শে এগিয়ে চলা আর্কস ক্রীড়া সংসদ",
-            image: "/images/koko3.jpeg", // যেমন: "/images/koko-4.jpg"
+            text: "২০১৫ সালের ২৪ জানুয়ারি তিনি ইন্তেকাল করলেও তাঁর ক্রীড়াদর্শন বেঁচে আছে 'আরাফাত রহমান কোকো ক্রীড়া সংসদ (আর্কস)' ও 'আর্কস ক্রীড়া একাডেমি'র মাধ্যমে—যেখানে ক্রীড়া, শিক্ষা ও তারুণ্যের সমন্বয়ে নতুন প্রজন্ম গড়ে উঠছে।",
+            photoCaption: "তারুণ্যের অনুপ্রেরণা ও অম্লান স্মৃতি",
+            image: "/images/koko3.jpeg",
             gradient: "linear-gradient(135deg, #006A4E 0%, #B45309 100%)",
           },
         ],
@@ -184,7 +188,7 @@ export const translations = {
           ],
           viewLetterBtn: "অফিশিয়াল বাফুফে চিঠি দেখুন",
           registerBtn: "নারী দলে ট্রায়াল / যোগাযোগ",
-          teamImage: "/images/bafufe.png", // যেমন: "/images/wfl-team.jpg"
+          teamImage: "/images/photo7.jpeg", // যেমন: "/images/wfl-team.jpg"
           letterImage: "/images/bff-notice.jpeg", // আপনার সংযুক্ত চিঠির ছবি
           letterCaption: "বাংলাদেশ ফুটবল ফেডারেশন (বাফুফে) কর্তৃক প্রেরিত অফিশিয়াল পত্র (১১-১০-২০২৬)",
         },
@@ -571,35 +575,39 @@ export const translations = {
         ],
         chapters: [
           {
+            shortTitle: "Early Life",
             year: "1969 • Early Life",
             title: "Lifelong Passion for Cricket & Youth Sports",
             text: "Born on 12 August 1969, Arafat Rahman Koko carried an enduring love for athletics and cricket. Through his involvement with domestic clubs like Old DOHS Sports Club, he worked tirelessly to create opportunities for young players.",
             photoCaption: "Arafat Rahman Koko — Dedicated Sports Organizer",
-            image: "/images/koko.webp", // e.g. "/images/koko-1.jpg"
+            image: "/images/koko.webp",
             gradient: "linear-gradient(135deg, #006A4E 0%, #022C22 100%)",
           },
           {
+            shortTitle: "BCB Vision",
             year: "2002–2005 • BCB",
-            title: "Architect of Age-Group & Grassroots Cricket",
-            text: "As Chairman of the Bangladesh Cricket Board (BCB) Games Development Committee, he built structured U-15, U-17, and U-19 talent pathways—laying the foundation for Bangladesh's future international cricket stars.",
+            title: "Architect of Age-Group Cricket & Modern Venues",
+            text: "As Chairman of the BCB Games Development Committee, he built structured U-15, U-17, and U-19 talent pathways. His role in upgrading Mirpur's Sher-e-Bangla National Cricket Stadium and Bogura's Shaheed Chandu Stadium remains iconic.",
             photoCaption: "Transforming Grassroots & Age-Level Cricket",
-            image: "/images/koko1.webp", // e.g. "/images/koko-2.jpg"
+            image: "/images/koko1.webp",
             gradient: "linear-gradient(135deg, #044D39 0%, #0F172A 100%)",
           },
           {
-            year: "Infrastructure",
-            title: "Modernizing Iconic Cricket Venues",
-            text: "He played an instrumental role in developing modern cricket infrastructure, including transforming Mirpur's Sher-e-Bangla National Cricket Stadium and upgrading Bogura's Shaheed Chandu Stadium to international standards.",
-            photoCaption: "Vision for World-Class Sporting Venues",
-            image: "/images/koko2.jpeg", // e.g. "/images/koko-3.jpg"
+            shortTitle: "Family & Values",
+            year: "Roots & Character",
+            title: "Humility, Family Bonds & Quiet Dedication",
+            text: "Despite being the younger son of Shaheed President Ziaur Rahman and former Prime Minister Begum Khaleda Zia, he remained humble and stayed behind the scenes—letting dedication, family values, and sports development speak for themselves.",
+            photoCaption: "Cherished Moments with Family",
+            image: "/images/koko2.jpeg",
             gradient: "linear-gradient(135deg, #991B1B 0%, #022C22 100%)",
           },
           {
+            shortTitle: "Living Legacy",
             year: "2015 – Legacy",
-            title: "Living Vision Through ARKS",
-            text: "Though he passed away on 24 January 2015, his sporting vision thrives through Arafat Rahman Koko Krira Songshad (ARKS) and ARKS Krira Academy—nurturing disciplined youth under Sports, Education & Youth.",
-            photoCaption: "Inspiring Tomorrow's Champions at ARKS",
-            image: "/images/koko3.jpeg", // e.g. "/images/koko-4.jpg"
+            title: "Living Vision Through ARKKS",
+            text: "Though he passed away on 24 January 2015, his sporting vision thrives through Arafat Rahman Koko Krira Songshad and ARKKS Krira Academy—nurturing disciplined youth under Sports, Education & Youth.",
+            photoCaption: "Enduring Legacy & Inspiration for Youth",
+            image: "/images/koko3.jpeg",
             gradient: "linear-gradient(135deg, #006A4E 0%, #B45309 100%)",
           },
         ],

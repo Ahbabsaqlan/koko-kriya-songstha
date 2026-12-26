@@ -60,14 +60,19 @@ export default function HomePage() {
     setActivePhotoId(filteredGallery[nextIndex].id);
   };
 
+  // Chawan-Inspired Biography Theatre State (Desktop Scroll + Mobile Swipe/Auto)
   const [activeBioStep, setActiveBioStep] = useState(0);
+  const [isBioPaused, setIsBioPaused] = useState(false);
+  const [bioTilt, setBioTilt] = useState({ rx: 0, ry: 0 });
   const bioRunwayRef = useRef<HTMLElement | null>(null);
+  const touchStartX = useRef<number | null>(null);
   const totalBioSteps = t.legacy.chapters.length;
-  const bioAngles = ["-2deg", "1.8deg", "-1.5deg", "1.8deg"];
+  const bioAngles = ["-2deg", "1.8deg", "-1.5deg", "1.6deg"];
 
+  // Desktop Scroll Sync (>= 1024px)
   useEffect(() => {
     const handleScroll = () => {
-      if (!bioRunwayRef.current) return;
+      if (!bioRunwayRef.current || window.innerWidth < 1024) return;
       const rect = bioRunwayRef.current.getBoundingClientRect();
       const scrollable = rect.height - window.innerHeight;
       if (scrollable <= 0) return;
@@ -90,9 +95,20 @@ export default function HomePage() {
     };
   }, [totalBioSteps]);
 
+  // Mobile Auto-Cinema Mode (< 1024px) — Smoothly cycles slides on phones
+  useEffect(() => {
+    if (isBioPaused) return;
+    const timer = setInterval(() => {
+      if (window.innerWidth < 1024) {
+        setActiveBioStep((prev) => (prev + 1) % totalBioSteps);
+      }
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [isBioPaused, totalBioSteps]);
+
   const goToBioStep = (idx: number) => {
     setActiveBioStep(idx);
-    if (bioRunwayRef.current) {
+    if (bioRunwayRef.current && window.innerWidth >= 1024) {
       const rect = bioRunwayRef.current.getBoundingClientRect();
       const scrollable = rect.height - window.innerHeight;
       if (scrollable > 0) {
@@ -103,6 +119,30 @@ export default function HomePage() {
         window.scrollTo({ top: targetY, behavior: "smooth" });
       }
     }
+  };
+
+  const handleBioTouchStart = (e: React.TouchEvent) => {
+    setIsBioPaused(true);
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleBioTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current !== null) {
+      const diff = touchStartX.current - e.changedTouches[0].clientX;
+      if (diff > 40) {
+        setActiveBioStep((prev) => (prev + 1) % totalBioSteps);
+      } else if (diff < -40) {
+        setActiveBioStep((prev) => (prev - 1 + totalBioSteps) % totalBioSteps);
+      }
+    }
+    touchStartX.current = null;
+  };
+
+  const handleStageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setBioTilt({ rx: -y * 8, ry: x * 8 });
   };
 
   const activeChapter = t.legacy.chapters[activeBioStep];
@@ -290,204 +330,263 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. SCROLL-PINNED SINGLE-CARD BIOGRAPHY */}
+      {/* 2. CHAWAN-INSPIRED HIGH-ANIMATION BIOGRAPHY THEATRE */}
       <section
         ref={bioRunwayRef}
-        className="bg-white border-b border-slate-200 bio-scroll-runway"
+        onMouseEnter={() => setIsBioPaused(true)}
+        onMouseLeave={() => {
+          setIsBioPaused(false);
+          setBioTilt({ rx: 0, ry: 0 });
+        }}
+        className="chawan-bio-bg text-white bio-scroll-runway border-b border-emerald-950"
       >
-        <div className="bio-sticky-viewport py-14 lg:py-10 w-full">
-          <div className="max-w-7xl mx-auto px-4 w-full">
-            {/* Top Editorial Title */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div className="max-w-3xl">
+        <div className="bio-sticky-viewport py-14 lg:py-10 w-full relative overflow-hidden">
+          {/* Oversized Animated Background Number (01..04) */}
+          <div
+            key={`wm-${activeBioStep}`}
+            className="chawan-watermark chawan-num-anim absolute right-4 md:right-12 top-10 md:top-16"
+          >
+            0{activeBioStep + 1}
+          </div>
+
+          <div className="max-w-7xl mx-auto px-4 w-full relative z-10">
+            {/* Top Editorial Title + Chawan Numbered Rail */}
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 md:mb-10">
+              <div className="max-w-2xl">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="bd-text-red font-bold text-sm uppercase tracking-wider">
-                    {t.legacy.tag}
-                  </span>
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bd-bg-green-soft bd-text-green">
-                    1969 – 2015
+                  <span className="w-2 h-2 rounded-full bd-bg-red live-pulse-dot inline-block" />
+                  <span className="bd-text-gold font-bold text-xs md:text-sm uppercase tracking-widest">
+                    {t.legacy.tag} • 1969 – 2015
                   </span>
                 </div>
-                <h2 className="text-2xl md:text-4xl font-extrabold bd-text-green tracking-tight leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
                   {t.legacy.title}
                 </h2>
               </div>
 
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 text-sm font-bold bd-text-green bd-hover-text-red transition shrink-0"
-              >
-                {t.legacy.readMore} <ArrowRight className="w-4 h-4" />
-              </Link>
+              {/* Chawan-Style Numbered Chapter Index (01..04) */}
+              <div className="flex flex-wrap items-center gap-2">
+                {t.legacy.chapters.map((ch, idx) => {
+                  const isActive = activeBioStep === idx;
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => goToBioStep(idx)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border ${
+                        isActive
+                          ? "bd-bg-red text-white border-transparent shadow-lg scale-105"
+                          : "bg-white/5 text-white/70 border-white/15 hover:bg-white/15 hover:text-white"
+                      }`}
+                    >
+                      <span className="bd-text-gold font-extrabold">
+                        0{idx + 1}
+                      </span>
+                      <span className="hidden sm:inline">{ch.shortTitle}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* 1 Image (Left) + 1 Animated Details Card (Right) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              {/* LEFT: Single Active Image (Slides Up with Fresh Angle) */}
-              <div className="lg:col-span-6">
-                <div className="bio-stage">
-                  {t.legacy.chapters.map((chapter, idx) => {
-                    const diff = idx - activeBioStep;
-                    const angle = bioAngles[idx % bioAngles.length];
+            {/* Main 2-Column Stage: 3D Photo Stage (Left) + Masked Text Details (Right) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* LEFT: 3D Interactive Photo Stage + 4 Thumbnail Dock */}
+              <div className="lg:col-span-6 space-y-4">
+                <div
+                  onMouseMove={handleStageMouseMove}
+                  onMouseLeave={() => setBioTilt({ rx: 0, ry: 0 })}
+                  onTouchStart={handleBioTouchStart}
+                  onTouchEnd={handleBioTouchEnd}
+                  className="chawan-stage-wrap"
+                >
+                  <div className="chawan-stage">
+                    {t.legacy.chapters.map((chapter, idx) => {
+                      const diff = idx - activeBioStep;
+                      const angle = bioAngles[idx % bioAngles.length];
 
-                    let transformStyle = "";
-                    let opacityVal = 0;
+                      let transformStyle = "";
+                      let opacityVal = 0;
+                      let filterVal = "blur(0px)";
 
-                    if (diff === 0) {
-                      transformStyle = `translateY(0px) scale(1) rotate(${angle})`;
-                      opacityVal = 1;
-                    } else if (diff < 0) {
-                      transformStyle = "translateY(-56px) scale(0.92) rotate(-4deg)";
-                      opacityVal = 0;
-                    } else {
-                      transformStyle = "translateY(56px) scale(0.92) rotate(4deg)";
-                      opacityVal = 0;
-                    }
+                      if (diff === 0) {
+                        transformStyle = `rotateX(${bioTilt.rx}deg) rotateY(${bioTilt.ry}deg) rotateZ(${angle}) translateY(0px) scale(1)`;
+                        opacityVal = 1;
+                      } else if (diff < 0) {
+                        transformStyle =
+                          "rotateY(14deg) rotateZ(-4deg) translateY(-50px) scale(0.9)";
+                        opacityVal = 0;
+                        filterVal = "blur(4px)";
+                      } else {
+                        transformStyle =
+                          "rotateY(-14deg) rotateZ(4deg) translateY(50px) scale(0.9)";
+                        opacityVal = 0;
+                        filterVal = "blur(4px)";
+                      }
 
-                    return (
-                      <div
-                        key={idx}
-                        style={{
-                          transform: transformStyle,
-                          opacity: opacityVal,
-                          zIndex: diff === 0 ? 20 : 10,
-                          pointerEvents: diff === 0 ? "auto" : "none",
-                          background: !chapter.image ? chapter.gradient : "#021B14",
-                        }}
-                        className="bio-slide-card shadow-2xl border-4 border-white"
-                      >
-                        {chapter.image ? (
+                      return (
+                        <div
+                          key={idx}
+                          style={{
+                            transform: transformStyle,
+                            opacity: opacityVal,
+                            filter: filterVal,
+                            zIndex: diff === 0 ? 20 : 10,
+                            pointerEvents: diff === 0 ? "auto" : "none",
+                            background: "#032219",
+                          }}
+                          className="chawan-photo-card shadow-2xl border-2 border-white/20"
+                        >
                           <img
+                            key={diff === 0 ? `active-${activeBioStep}` : idx}
                             src={chapter.image}
                             alt={chapter.photoCaption}
-                            className="w-full h-full object-cover object-top"
+                            className={`w-full h-full object-cover object-top ${
+                              diff === 0 ? "chawan-ken-burns" : ""
+                            }`}
                           />
-                        ) : (
-                          <div className="w-full h-full flex flex-col justify-between p-8 text-white">
-                            <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 bd-text-gold">
-                                {chapter.year}
-                              </span>
-                              <span className="w-10 h-10 rounded-full bd-bg-red border-2 border-amber-400/60" />
-                            </div>
-                            <div className="my-auto text-center">
-                              <Camera className="w-14 h-14 text-white/25 mx-auto mb-3" />
-                              <p className="text-xs text-white/75">
-                                {lang === "bn"
-                                  ? `ছবি ${idx + 1}: public/images/koko-${idx + 1}.jpg যুক্ত করুন`
-                                  : `Photo ${idx + 1}: Add public/images/koko-${idx + 1}.jpg`}
-                              </p>
-                            </div>
-                          </div>
-                        )}
 
-                        <div
-                          className="absolute inset-x-0 bottom-0 p-6 text-white"
-                          style={{
-                            background:
-                              "linear-gradient(to top, rgba(2, 27, 20, 0.94) 0%, rgba(2, 27, 20, 0.45) 65%, transparent 100%)",
-                          }}
-                        >
-                          <p className="text-xs font-bold bd-text-gold uppercase tracking-wider mb-1">
-                            {chapter.year}
-                          </p>
-                          <p className="text-lg font-extrabold leading-snug">
-                            {chapter.photoCaption}
-                          </p>
+                          {/* Bottom Cinema Scrim */}
+                          <div
+                            className="absolute inset-x-0 bottom-0 p-4 sm:p-6 text-white"
+                            style={{
+                              background:
+                                "linear-gradient(to top, rgba(2, 21, 15, 0.95) 0%, rgba(2, 21, 15, 0.45) 65%, transparent 100%)",
+                            }}
+                          >
+                            <p className="text-[11px] sm:text-xs font-bold bd-text-gold uppercase tracking-wider mb-0.5">
+                              {chapter.year}
+                            </p>
+                            <p className="text-sm sm:text-lg font-extrabold leading-snug">
+                              {chapter.photoCaption}
+                            </p>
+                          </div>
                         </div>
-                      </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 4 Real Photo Thumbnails Dock (Tap/Click any photo) */}
+                <div className="grid grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+                  {t.legacy.chapters.map((ch, idx) => {
+                    const isActive = activeBioStep === idx;
+                    return (
+                      <button
+                        key={idx}
+                        onClick={() => goToBioStep(idx)}
+                        className={`relative h-14 sm:h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                          isActive
+                            ? "border-amber-400 scale-105 shadow-lg"
+                            : "border-white/15 opacity-50 hover:opacity-90"
+                        }`}
+                      >
+                        <img
+                          src={ch.image}
+                          alt={ch.shortTitle}
+                          className="w-full h-full object-cover object-top"
+                        />
+                        <span className="absolute bottom-1 left-1.5 text-[10px] font-extrabold text-white drop-shadow">
+                          0{idx + 1}
+                        </span>
+                      </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* RIGHT: Single Animated Details Card */}
+              {/* RIGHT: Masked Kinetic Editorial Details Panel */}
               <div className="lg:col-span-6">
-                <div className="bg-slate-50 rounded-3xl p-7 md:p-9 border border-slate-200 shadow-lg relative overflow-hidden">
-                  {/* Top Accent Line */}
-                  <div className="absolute top-0 inset-x-0 h-1.5 flex">
-                    <div className="w-2/3 bd-bg-green" />
-                    <div className="w-1/3 bd-bg-red" />
+                <div className="bg-white/5 backdrop-blur-md rounded-3xl p-6 sm:p-8 md:p-10 border border-white/15 shadow-2xl relative overflow-hidden">
+                  {/* Top Progress Track */}
+                  <div className="absolute top-0 inset-x-0 h-1 bg-white/10">
+                    <div
+                      className="h-full bd-bg-red transition-all duration-500"
+                      style={{
+                        width: `${((activeBioStep + 1) / totalBioSteps) * 100}%`,
+                      }}
+                    />
                   </div>
 
-                  {/* Key forces fresh staggered sentence animations on every step */}
-                  <div key={`${lang}-${activeBioStep}`} className="space-y-5 pt-2">
-                    <div
-                      className="bio-animate-item flex items-center justify-between gap-2"
-                      style={{ animationDelay: "0ms" }}
-                    >
-                      <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bd-bg-red-soft bd-text-red uppercase tracking-wider">
-                        {activeChapter.year}
-                      </span>
-                      <span className="text-xs font-extrabold bd-text-green">
-                        0{activeBioStep + 1} / 0{totalBioSteps}
-                      </span>
+                  {/* Masked Staggered Text Content */}
+                  <div key={`${lang}-${activeBioStep}`} className="space-y-4 sm:space-y-5">
+                    <div className="chawan-mask">
+                      <div
+                        className="chawan-rise flex items-center justify-between gap-2"
+                        style={{ animationDelay: "0ms" }}
+                      >
+                        <span className="text-xs font-extrabold px-3 py-1 rounded-full bd-bg-red text-white uppercase tracking-wider">
+                          {activeChapter.year}
+                        </span>
+                        <span className="text-xs font-extrabold bd-text-gold tracking-widest">
+                          0{activeBioStep + 1} / 0{totalBioSteps}
+                        </span>
+                      </div>
                     </div>
 
-                    <h3
-                      className="bio-animate-item text-2xl md:text-3xl font-extrabold bd-text-green leading-snug"
-                      style={{ animationDelay: "90ms" }}
-                    >
-                      {activeChapter.title}
-                    </h3>
+                    <div className="chawan-mask">
+                      <h3
+                        className="chawan-rise text-xl sm:text-2xl md:text-3xl font-extrabold text-white leading-snug"
+                        style={{ animationDelay: "90ms" }}
+                      >
+                        {activeChapter.title}
+                      </h3>
+                    </div>
 
-                    {/* Animated Sentences */}
+                    {/* Animated Sentences Rising Out of Masks */}
                     <div className="space-y-3">
                       {activeSentences.map((sentence, sIdx) => (
-                        <p
-                          key={sIdx}
-                          className="bio-animate-item text-slate-700 text-base md:text-lg leading-relaxed flex items-start gap-2.5"
-                          style={{ animationDelay: `${180 + sIdx * 120}ms` }}
-                        >
-                          <span className="w-2 h-2 rounded-full bd-bg-red shrink-0 mt-2.5" />
-                          <span>{sentence}</span>
-                        </p>
+                        <div key={sIdx} className="chawan-mask">
+                          <p
+                            className="chawan-rise text-slate-200 text-sm sm:text-base md:text-lg leading-relaxed flex items-start gap-2.5"
+                            style={{ animationDelay: `${180 + sIdx * 120}ms` }}
+                          >
+                            <span className="w-2 h-2 rounded-full bd-bg-red shrink-0 mt-2" />
+                            <span>{sentence}</span>
+                          </p>
+                        </div>
                       ))}
                     </div>
 
-                    {/* Active Highlight Pill */}
                     {t.legacy.highlights[activeBioStep] && (
-                      <div
-                        className="bio-animate-item pt-3 border-t border-slate-200 flex items-center gap-2 text-sm font-semibold bd-text-green"
-                        style={{ animationDelay: "380ms" }}
-                      >
-                        <CheckCircle2 className="w-4 h-4 shrink-0" />
-                        <span>{t.legacy.highlights[activeBioStep]}</span>
+                      <div className="chawan-mask pt-2">
+                        <div
+                          className="chawan-rise pt-3 border-t border-white/15 flex items-center gap-2 text-xs sm:text-sm font-semibold bd-text-gold"
+                          style={{ animationDelay: "360ms" }}
+                        >
+                          <CheckCircle2 className="w-4 h-4 shrink-0" />
+                          <span>{t.legacy.highlights[activeBioStep]}</span>
+                        </div>
                       </div>
                     )}
                   </div>
 
-                  {/* Interactive Step Dots & Arrows */}
-                  <div className="mt-8 pt-5 border-t border-slate-200 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-2">
-                      {t.legacy.chapters.map((_, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => goToBioStep(idx)}
-                          aria-label={`Chapter ${idx + 1}`}
-                          className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                            activeBioStep === idx
-                              ? "w-10 bd-bg-green"
-                              : "w-2.5 bg-slate-300 hover:bg-slate-400"
-                          }`}
-                        />
-                      ))}
-                    </div>
+                  {/* Bottom Controls + Full Bio Link */}
+                  <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                    <Link
+                      href="/about"
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-amber-300 transition"
+                    >
+                      {t.legacy.readMore} <ArrowRight className="w-4 h-4" />
+                    </Link>
 
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() =>
-                          goToBioStep((activeBioStep - 1 + totalBioSteps) % totalBioSteps)
+                          goToBioStep(
+                            (activeBioStep - 1 + totalBioSteps) % totalBioSteps
+                          )
                         }
                         aria-label="Previous Chapter"
-                        className="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:scale-105 transition cursor-pointer"
+                        className="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-slate-900 transition cursor-pointer"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
                       <button
-                        onClick={() => goToBioStep((activeBioStep + 1) % totalBioSteps)}
+                        onClick={() =>
+                          goToBioStep((activeBioStep + 1) % totalBioSteps)
+                        }
                         aria-label="Next Chapter"
-                        className="w-9 h-9 rounded-full bd-bg-green text-white flex items-center justify-center hover:scale-105 transition cursor-pointer"
+                        className="w-9 h-9 rounded-full bd-bg-red text-white flex items-center justify-center hover:scale-105 transition cursor-pointer"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>

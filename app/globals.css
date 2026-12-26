@@ -101,62 +101,134 @@
   height: 460px;
 }
 
-/* === Single-Card Scroll-Pinned Biography === */
+/* === Chawan-Inspired High-Animation Biography Theatre === */
+.chawan-bio-bg {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(0, 106, 78, 0.45), transparent 50%),
+    radial-gradient(circle at 85% 75%, rgba(220, 38, 38, 0.22), transparent 45%),
+    #02150f;
+}
+
 .bio-scroll-runway {
   position: relative;
 }
 
 @media (min-width: 1024px) {
   .bio-scroll-runway {
-    min-height: 290vh;
+    min-height: 280vh;
   }
 
   .bio-sticky-viewport {
     position: sticky;
-    top: 100px;
-    min-height: calc(100vh - 105px);
+    top: 96px;
+    min-height: calc(100vh - 96px);
     display: flex;
     align-items: center;
   }
 }
 
-.bio-stage {
-  position: relative;
-  width: 100%;
-  height: 330px;
+/* Oversized Background Index Numeral (01..04) */
+.chawan-watermark {
+  font-size: 7rem;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.05);
+  user-select: none;
+  pointer-events: none;
 }
 
-@media (min-width: 640px) {
-  .bio-stage {
-    height: 390px;
+@media (min-width: 768px) {
+  .chawan-watermark {
+    font-size: 12rem;
   }
 }
 
-.bio-slide-card {
+/* 3D Perspective Photo Stage */
+.chawan-stage-wrap {
+  perspective: 1400px;
+}
+
+.chawan-stage {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  transform-style: preserve-3d;
+}
+
+@media (min-width: 640px) {
+  .chawan-stage {
+    height: 340px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .chawan-stage {
+    height: 400px;
+  }
+}
+
+.chawan-photo-card {
   position: absolute;
   inset: 0;
   border-radius: 24px;
   overflow: hidden;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, box-shadow 0.55s ease;
+  transition:
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.65s ease,
+    filter 0.65s ease;
   will-change: transform, opacity;
 }
 
-@keyframes bioReveal {
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.chawan-ken-burns {
+  animation: kenBurnsSlow 8s ease-out forwards;
+}
+
+/* Masked Line-by-Line Text Reveal */
+.chawan-mask {
+  overflow: hidden;
+}
+
+@keyframes chawanRise {
   0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(105%) skewY(1.5deg);
     filter: blur(4px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0%) skewY(0deg);
     filter: blur(0);
   }
 }
 
-.bio-animate-item {
+.chawan-rise {
   opacity: 0;
-  animation: bioReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: chawanRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes watermarkGlide {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chawan-num-anim {
+  animation: watermarkGlide 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* === Intelligent Workflow Executive Cards (Appear & Disappear on Scroll) === */
