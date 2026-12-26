@@ -694,9 +694,9 @@ export default function HomePage() {
                   {/* Member Info Side (Clean, No Footer) */}
                   <div className="flex-1 flex flex-col justify-center py-2 text-center sm:text-left">
                     <div className="flex items-center justify-center sm:justify-start gap-2.5 mb-3">
-                      <span className="text-xs font-extrabold bd-text-green bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                      {/* <span className="text-xs font-extrabold bd-text-green bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                         0{idx + 1}
-                      </span>
+                      </span> */}
                       <span className="bd-bg-red text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-sm">
                         {member.role}
                       </span>
