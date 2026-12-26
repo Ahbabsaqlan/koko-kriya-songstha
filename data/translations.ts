@@ -346,10 +346,24 @@ export const translations = {
       news: {
         tag: "আপডেট ও প্রেস বিজ্ঞপ্তি",
         title: "সংবাদ ও নোটিশ বোর্ড",
-        subtitle: "সংসদ ও একাডেমির সর্বশেষ ঘোষণা ও সংবাদ।",
+        subtitle: "জাতীয় গণমাধ্যমে আর্কস ক্রীড়া একাডেমির সংবাদ এবং সংগঠনের সর্বশেষ নোটিশ।",
+        zoomBtn: "পূর্ণ সংবাদ / ছবি বড় করে দেখুন",
+        featuredBadge: "প্রধান প্রেস কাভারেজ",
         items: [
           {
             id: 1,
+            image: "/images/photo8.jpeg",
+            source: "দৈনিক ইত্তেফাক • পৃষ্ঠা ১২",
+            title: "আর্কস একাডেমিতে শক্তিশালী আট ফুটবলার • আসছেন তিন বিদেশি",
+            date: "২৫ ডিসেম্বর, ২০২৬",
+            tag: "গণমাধ্যম সংবাদ",
+            summary:
+              "নারী ফুটবল লিগে চ্যাম্পিয়ন হওয়ার লক্ষ্যে সাবিনা খাতুন, মারিয়া মান্ডা, মনিকা চাকমা, মাসুরা পারভীন, নিলুফার ইয়াসমিন নীলা, সুমাইয়া মাতসুসিমা, রুপনা চাকমাসহ দেশসেরা নারী ফুটবলার এবং তিনজন বিদেশি (গাম্বিয়া ও উজবেকিস্তান) খেলোয়াড়কে দলে ভিড়িয়েছে আর্কস ক্রীড়া একাডেমি। কোচ আনোয়ার হোসেনের অধীনে হ্যান্ডবল স্টেডিয়ামে চলছে অনুশীলন ক্যাম্প।",
+          },
+          {
+            id: 2,
+            image: "", // যেমন: "/images/news-2.jpg"
+            source: "আর্কস একাডেমি অফিস",
             title: "আর্কস ক্রীড়া একাডেমিতে ২০২৭ সেশনের নতুন ভর্তি শুরু",
             date: "২০ ডিসেম্বর, ২০২৬",
             tag: "নোটিশ",
@@ -357,7 +371,9 @@ export const translations = {
               "ক্রিকেট ও ফুটবল বিভাগে নতুন বছরের প্রশিক্ষণার্থীদের রেজিস্ট্রেশন কার্যক্রম নয়াপল্টন কার্যালয়ে শুরু হয়েছে।",
           },
           {
-            id: 2,
+            id: 3,
+            image: "",
+            source: "টুর্নামেন্ট কমিটি",
             title: "জানুয়ারিতে অনুষ্ঠিত হতে যাচ্ছে স্মৃতি টি-২০ ক্রিকেট আসর",
             date: "১০ ডিসেম্বর, ২০২৬",
             tag: "টুর্নামেন্ট",
@@ -365,7 +381,9 @@ export const translations = {
               "আগ্রহী ক্লাব ও দলসমূহকে আগামী ৫ জানুয়ারির মধ্যে এন্ট্রি ফর্ম সংগ্রহ করার জন্য অনুরোধ করা যাচ্ছে।",
           },
           {
-            id: 3,
+            id: 4,
+            image: "",
+            source: "আরাফাত রহমান কোকো ক্রীড়া সংসদ",
             title: "তরুণ ক্রীড়াবিদদের জন্য শিক্ষা ও ক্রীড়া বৃত্তি উদ্যোগ",
             date: "২৫ নভেম্বর, ২০২৬",
             tag: "সংবাদ",
@@ -853,18 +871,34 @@ export const translations = {
       news: {
         tag: "Updates & Press",
         title: "News & Notice Board",
-        subtitle: "Latest announcements from Arafat Rahman Koko Krira Songshad & ARKS Krira Academy.",
+        subtitle: "National media coverage and latest announcements from Arafat Rahman Koko Krira Songshad & ARKKS Krira Academy.",
+        zoomBtn: "Zoom & Read Newspaper Clipping",
+        featuredBadge: "Featured Press Coverage",
         items: [
           {
             id: 1,
-            title: "2027 Session Admissions Open at ARKS Krira Academy",
+            image: "/images/photo8.jpeg",
+            source: "The Daily Ittefaq • Page 12",
+            title: "Eight Star Footballers Join ARKKS Academy • Three Foreign Signings Arriving",
+            date: "December 25, 2026",
+            tag: "Press Coverage",
+            summary:
+              "Aiming for the Women's Football League title, ARKKS Krira Academy has assembled a powerhouse squad featuring national stars Sabina Khatun, Maria Manda, Monika Chakma, Masura Parvin, Nilufar Yasmin Nila, Sumaiya Matsushima, and Rupna Chakma alongside three foreign players from The Gambia and Uzbekistan, training at Handball Stadium under Coach Anwar Hossain.",
+          },
+          {
+            id: 2,
+            image: "", // e.g. "/images/news-2.jpg"
+            source: "ARKKS Academy Office",
+            title: "2027 Session Admissions Open at ARKKS Krira Academy",
             date: "December 20, 2026",
             tag: "Notice",
             summary:
               "Registration for the upcoming cricket and football coaching batches is now open at our Noyapatan office.",
           },
           {
-            id: 2,
+            id: 3,
+            image: "",
+            source: "Tournament Committee",
             title: "Memorial T20 Cricket Tournament Scheduled for January",
             date: "December 10, 2026",
             tag: "Tournament",
@@ -872,7 +906,9 @@ export const translations = {
               "Interested clubs and youth teams are invited to collect entry forms before January 5.",
           },
           {
-            id: 3,
+            id: 4,
+            image: "",
+            source: "Arafat Rahman Koko Krira Songshad",
             title: "Education & Sports Support Initiative for Young Athletes",
             date: "November 25, 2026",
             tag: "News",
