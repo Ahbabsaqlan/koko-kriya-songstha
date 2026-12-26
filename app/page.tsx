@@ -372,15 +372,15 @@ export default function HomePage() {
                     <button
                       key={idx}
                       onClick={() => goToBioStep(idx)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border ${
+                      className={`px-5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-2.5 border ${
                         isActive
                           ? "bd-bg-red text-white border-transparent shadow-lg scale-105"
                           : "bg-white/5 text-white/70 border-white/15 hover:bg-white/15 hover:text-white"
                       }`}
                     >
-                      <span className="bd-text-gold font-extrabold">
+                      {/* <span className="bd-text-gold font-extrabold">
                         0{idx + 1}
-                      </span>
+                      </span> */}
                       <span className="hidden sm:inline">{ch.shortTitle}</span>
                     </button>
                   );
@@ -517,9 +517,9 @@ export default function HomePage() {
                         <span className="text-xs font-extrabold px-3 py-1 rounded-full bd-bg-red text-white uppercase tracking-wider">
                           {activeChapter.year}
                         </span>
-                        <span className="text-xs font-extrabold bd-text-gold tracking-widest">
+                        {/* <span className="text-xs font-extrabold bd-text-gold tracking-widest">
                           0{activeBioStep + 1} / 0{totalBioSteps}
-                        </span>
+                        </span> */}
                       </div>
                     </div>
 
