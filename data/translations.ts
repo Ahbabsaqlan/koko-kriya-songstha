@@ -104,7 +104,7 @@ export const translations = {
             initials: "সহ-সভাপতি",
             image: "/images/arif.png",
             name: "আরিফুর হক চৌধুরী ",
-            role: "সহ-সভাপতি",
+            role: "সিনিয়র সহ-সভাপতি",
             bio: "টুর্নামেন্ট সমন্বয়, ক্লাব সম্পর্ক উন্নয়ন এবং যুব ক্রীড়া উদ্যোগ বাস্তবায়নে ভূমিকা।",
           },
           {
@@ -633,7 +633,7 @@ export const translations = {
             initials: "SVP",
             image: "/images/arif.png",
             name: "Ariful Haque Choudhury",
-            role: "Vice President",
+            role: "Senior Vice President",
             bio: "Leads tournament coordination, inter-club partnerships, and youth sports outreach programs.",
           },
           {
