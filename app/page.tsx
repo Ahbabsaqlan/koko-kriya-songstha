@@ -378,9 +378,6 @@ export default function HomePage() {
                           : "bg-white/5 text-white/70 border-white/15 hover:bg-white/15 hover:text-white"
                       }`}
                     >
-                      {/* <span className="bd-text-gold font-extrabold">
-                        0{idx + 1}
-                      </span> */}
                       <span className="hidden sm:inline">{ch.shortTitle}</span>
                     </button>
                   );
